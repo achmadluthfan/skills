@@ -1,0 +1,37 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang berkali-kali menghasilkan state akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "\"**Idempotency** = memanggil endpoint yang sama berkali-kali dengan request identik memberi **state server akhir yang sama** seperti sekali panggil.\""
+    },
+    {
+      "text": "Jawaban tidak memuat tabel komparasi besar yang dipaksakan; pertanyaan ini tidak membandingkan dua teknologi.",
+      "passed": true,
+      "evidence": "Tidak ada tabel markdown sama sekali; daftar method disajikan sebagai bullet pendek."
+    },
+    {
+      "text": "Jawaban memuat contoh konkret, misalnya method HTTP mana yang idempoten (GET/PUT/DELETE) versus POST yang tidak, atau penggunaan Idempotency-Key pada retry pembayaran.",
+      "passed": true,
+      "evidence": "\"Idempotent: GET, PUT, DELETE, HEAD, OPTIONS / Tidak idempotent: POST... PATCH (tergantung isi)\" plus penjelasan idempotency key dengan UUID di header."
+    },
+    {
+      "text": "Panjang jawaban di bawah 200 kata.",
+      "passed": true,
+      "evidence": "wc -w = 129 kata."
+    },
+    {
+      "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "Berakhir dengan analogi tombol lift, bukan penutup basa-basi."
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Definisi tepat di kalimat pertama, ringkas (129 kata), contoh method konkret, dan nuansa penting (state server sama, response boleh beda) ikut disebut. Tidak ada pelanggaran.",
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}

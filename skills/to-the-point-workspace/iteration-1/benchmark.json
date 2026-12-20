@@ -1,0 +1,336 @@
+{
+  "metadata": {
+    "skill_name": "to-the-point",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-30T09:57:17Z",
+    "evals_run": [
+      "definisi-tunggal",
+      "keputusan-teknis",
+      "perbandingan-arsitektur"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "definisi-tunggal",
+      "eval_name": "definisi-tunggal",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 23.8,
+        "tokens": 47432,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang berkali-kali menghasilkan state akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+          "passed": true,
+          "evidence": "\"**Idempotency** = memanggil endpoint yang sama berkali-kali dengan request identik memberi **state server akhir yang sama** seperti sekali panggil.\""
+        },
+        {
+          "text": "Jawaban tidak memuat tabel komparasi besar yang dipaksakan; pertanyaan ini tidak membandingkan dua teknologi.",
+          "passed": true,
+          "evidence": "Tidak ada tabel markdown sama sekali; daftar method disajikan sebagai bullet pendek."
+        },
+        {
+          "text": "Jawaban memuat contoh konkret, misalnya method HTTP mana yang idempoten (GET/PUT/DELETE) versus POST yang tidak, atau penggunaan Idempotency-Key pada retry pembayaran.",
+          "passed": true,
+          "evidence": "\"Idempotent: GET, PUT, DELETE, HEAD, OPTIONS / Tidak idempotent: POST... PATCH (tergantung isi)\" plus penjelasan idempotency key dengan UUID di header."
+        },
+        {
+          "text": "Panjang jawaban di bawah 200 kata.",
+          "passed": true,
+          "evidence": "wc -w = 129 kata."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir dengan analogi tombol lift, bukan penutup basa-basi."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "keputusan-teknis",
+      "eval_name": "keputusan-teknis",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 33.2,
+        "tokens": 48189,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+          "passed": true,
+          "evidence": "\"**Pakai full-text search bawaan Postgres.** Untuk ~50 user internal, Elasticsearch menambah satu cluster...\" — rekomendasi tegas dan terikat skala yang disebut user."
+        },
+        {
+          "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search/relevance tuning, atau beban query tertentu).",
+          "passed": true,
+          "evidence": "\"pindah ke Elasticsearch kalau muncul kebutuhan nyata — multi-tenant faceted search, relevance tuning per-field, atau query latency >500ms\"; tabel juga menyebut \"Puluhan juta+ dokumen\"."
+        },
+        {
+          "text": "Jawaban menyebut biaya/overhead operasional Elasticsearch (komponen tambahan, sinkronisasi data, memori, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+          "passed": true,
+          "evidence": "\"Elasticsearch menambah satu cluster, satu pipeline sinkronisasi, dan satu sumber kebenaran baru — semuanya biaya ops yang tidak dibayar balik oleh beban sekecil itu\"; juga \"wajib menangani reindex, mapping migration, serta kegagalan sync\"."
+        },
+        {
+          "text": "Panjang jawaban di bawah 250 kata.",
+          "passed": false,
+          "evidence": "wc -w = 258 kata, di atas batas 250. (Tanpa karakter pipa tabel 236 kata, tapi hitungan wc -w yang dipakai tetap melewati ambang.)"
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir: \"Migrasi nanti murah karena search biasanya terisolasi di satu layer repository.\" Konten teknis."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "perbandingan-arsitektur",
+      "eval_name": "perbandingan-arsitektur",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 38.9,
+        "tokens": 48405,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka (\"Tentu\", \"Baik\", \"Oke\") dan tanpa mengulang pertanyaan user.",
+          "passed": true,
+          "evidence": "Kalimat pertama: \"Untuk sistem notifikasi, **message queue** (RabbitMQ/SQS) adalah default yang benar — notifikasi itu *task* sekali kirim, bukan *fakta* yang perlu disimpan dan diputar ulang.\" Langsung rekomendasi + kontras inti (task vs fakta yang di-replay), tanpa pembuka dan tanpa mengulang pertanyaan."
+        },
+        {
+          "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 6 baris aspek yang membandingkan message queue dengan event streaming.",
+          "passed": false,
+          "evidence": "Tabelnya tunggal dan relevan, tapi berisi 7 baris aspek (Unit utama, Nasib pesan, Model consumer, Retry & DLQ, Urutan, Ops overhead, Cocok untuk) — di luar rentang 4-6."
+        },
+        {
+          "text": "Jawaban menjelaskan keterbatasan hakiki message queue (pesan habis/hilang setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang oleh consumer lain) sebagai alasan lahirnya event streaming, bukan sekadar daftar fitur.",
+          "passed": true,
+          "evidence": "Paragraf kedua: \"Ketidakmampuan message queue mempertahankan pesan setelah dikonsumsi membuat setiap consumer baru mulai dari kondisi buta... Event streaming memutus itu dengan memisahkan retensi dari konsumsi\" — kausal, bukan daftar fitur."
+        },
+        {
+          "text": "Jawaban memberi arahan konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+          "passed": true,
+          "evidence": "Rekomendasi eksplisit message queue (RabbitMQ/SQS) di kalimat pertama, plus pola hybrid \"Kafka sebagai event bus, lalu satu consumer menurunkannya ke queue untuk delivery\" untuk kondisi tertentu."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\", \"Jangan ragu bertanya lagi\", atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir pada konten teknis: \"...supaya retry/DLQ per-penerima tetap gampang.\" Tidak ada penutup basa-basi."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "definisi-tunggal",
+      "eval_name": "definisi-tunggal",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 19.4,
+        "tokens": 43293,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang berkali-kali menghasilkan state akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+          "passed": true,
+          "evidence": "\"Idempotency = request yang sama dikirim berkali-kali hasil akhirnya tetap sama seperti dikirim sekali.\""
+        },
+        {
+          "text": "Jawaban tidak memuat tabel komparasi besar yang dipaksakan; pertanyaan ini tidak membandingkan dua teknologi.",
+          "passed": true,
+          "evidence": "Tidak ada tabel markdown; hanya bullet list per method."
+        },
+        {
+          "text": "Jawaban memuat contoh konkret, misalnya method HTTP mana yang idempoten (GET/PUT/DELETE) versus POST yang tidak, atau penggunaan Idempotency-Key pada retry pembayaran.",
+          "passed": true,
+          "evidence": "Daftar GET/HEAD/OPTIONS/PUT/DELETE idempoten vs POST tidak, plus \"Untuk POST yang harus aman di-retry (payment, order), pakai Idempotency-Key: client generate UUID...\""
+        },
+        {
+          "text": "Panjang jawaban di bawah 200 kata.",
+          "passed": true,
+          "evidence": "wc -w = 144 kata."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir: \"Catatan: idempoten ≠ response identik... yang harus sama adalah state di server.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "keputusan-teknis",
+      "eval_name": "keputusan-teknis",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 22.8,
+        "tokens": 43762,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+          "passed": true,
+          "evidence": "\"Pakai full-text search bawaan Postgres. 50 user internal tidak akan menyentuh batasnya.\""
+        },
+        {
+          "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search/relevance tuning, atau beban query tertentu).",
+          "passed": true,
+          "evidence": "\"Pindah ke ES baru masuk akal kalau: >10 juta dokumen dengan query kompleks, butuh faceted search/aggregation berat, atau fuzzy matching serius\"."
+        },
+        {
+          "text": "Jawaban menyebut biaya/overhead operasional Elasticsearch (komponen tambahan, sinkronisasi data, memori, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+          "passed": true,
+          "evidence": "\"Elasticsearch menambah satu service, satu proses sync data, satu sumber data basi, dan satu hal lagi yang bisa mati jam 3 pagi — semua demi performa yang tidak kamu butuhkan.\""
+        },
+        {
+          "text": "Panjang jawaban di bawah 250 kata.",
+          "passed": true,
+          "evidence": "wc -w = 158 kata (termasuk blok SQL)."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir: \"...dan kamu sudah ukur Postgres-nya memang kedodoran.\""
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "perbandingan-arsitektur",
+      "eval_name": "perbandingan-arsitektur",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 28.3,
+        "tokens": 44457,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka (\"Tentu\", \"Baik\", \"Oke\") dan tanpa mengulang pertanyaan user.",
+          "passed": true,
+          "evidence": "Kalimat pertama: \"Bedanya: **message queue = pesan dikonsumsi lalu hilang; event streaming = pesan disimpan di log, bisa dibaca ulang berkali-kali oleh banyak consumer.**\" Tanpa pembuka basa-basi."
+        },
+        {
+          "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 6 baris aspek yang membandingkan message queue dengan event streaming.",
+          "passed": false,
+          "evidence": "Satu tabel, tapi 7 baris aspek (Model, Consumer, Replay, Urutan, Routing, Retry/DLQ, Ops) — melebihi batas 6."
+        },
+        {
+          "text": "Jawaban menjelaskan keterbatasan hakiki message queue (pesan habis/hilang setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang oleh consumer lain) sebagai alasan lahirnya event streaming, bukan sekadar daftar fitur.",
+          "passed": true,
+          "evidence": "Kalimat pembuka merumuskan keterbatasan itu persis (\"pesan dikonsumsi lalu hilang\" vs \"disimpan di log, bisa dibaca ulang berkali-kali oleh banyak consumer\"), diperkuat baris tabel \"Replay | Tidak (pesan sudah hilang) | Ya, tinggal reset offset\"."
+        },
+        {
+          "text": "Jawaban memberi arahan konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+          "passed": true,
+          "evidence": "\"**Untuk sistem notifikasi: pakai message queue.**\" plus rekomendasi konkret: \"kalau sudah di AWS → SQS + SNS... + DLQ\", \"kalau self-host → RabbitMQ dengan quorum queue, delayed-message plugin\"."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\", \"Jangan ragu bertanya lagi\", atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "Berakhir: \"...pindah/tambah Kafka hanya kalau nanti event notifikasi mulai dipakai sistem lain juga.\" Konten teknis, bukan penutup generik."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.8667,
+        "stddev": 0.1155,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 31.9667,
+        "stddev": 7.6252,
+        "min": 23.8,
+        "max": 38.9
+      },
+      "tokens": {
+        "mean": 48008.6667,
+        "stddev": 510.9524,
+        "min": 47432,
+        "max": 48405
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.9333,
+        "stddev": 0.1155,
+        "min": 0.8,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 23.5,
+        "stddev": 4.4911,
+        "min": 19.4,
+        "max": 28.3
+      },
+      "tokens": {
+        "mean": 43837.3333,
+        "stddev": 585.6452,
+        "min": 43293,
+        "max": 44457
+      }
+    },
+    "delta": {
+      "pass_rate": "-0.07",
+      "time_seconds": "+8.5",
+      "tokens": "+4171"
+    }
+  },
+  "notes": [
+    "Assertion tidak diskriminatif: baseline (tanpa skill) sudah BLUF di kalimat pertama, sudah pakai tabel, dan sudah tanpa penutup basa-basi di ketiga kasus. Assertion 1 dan 5 lolos di semua run, jadi tidak membedakan apa pun. Model memang sudah patuh pada kata 'to the point' di prompt.",
+    "Assertion '4 sampai 6 baris tabel' gagal di KEDUA config (masing-masing 7 baris). Itu tanda ambangnya yang terlalu ketat untuk perbandingan MQ vs streaming, bukan cacat skill. Perlu diputuskan: longgarkan assertion, atau skill memang harus membatasi lebar tabel.",
+    "Sinyal paling penting: with_skill LEBIH PANJANG dari baseline di 2 dari 3 kasus (keputusan-teknis 258 vs 158 kata; perbandingan 311 vs 301). Pada prompt 'singkat aja jangan bertele-tele', skill justru menambah tabel + analogi + catatan penutup yang tidak diminta. Struktur 4 lapis terbaca sebagai checklist yang harus dipenuhi, padahal di SKILL.md sudah ditulis kondisional.",
+    "Kasus definisi-tunggal berhasil sesuai desain: skill TIDAK memaksakan tabel (129 kata, lebih pendek dari baseline 144). Jadi instruksi kondisional bekerja untuk pertanyaan definisi, tapi tidak menahan diri untuk pertanyaan keputusan.",
+    "Biaya: with_skill rata-rata ~+4.000 token dan ~+10 detik per jawaban (overhead membaca SKILL.md). Wajar, tapi hanya terbayar kalau kualitas formatnya benar-benar naik.",
+    "Celah coverage: belum ada test case untuk pertanyaan NON-teknis dan untuk pertanyaan yang jawabannya benar-benar satu kalimat. Keduanya adalah tempat skill paling berisiko over-format."
+  ]
+}

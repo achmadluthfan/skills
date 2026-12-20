@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container, BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\" atau \"Container bukan ide yang tiba-tiba muncul\".",
+      "passed": false,
+      "evidence": "Kalimat pertama persis bentuk yang dilarang: 'Container bukan ide yang tiba-tiba muncul tahun 2013.' Diikuti 'Ini alur sejarahnya' — pembuka kronologis, bukan masalah pemicu."
+    },
+    {
+      "text": "Setiap generasi yang dibahas memiliki siklus sebab-akibatnya sendiri: apa yang generasi itu selesaikan dan caranya, apa yang dia TIDAK bisa lakukan BESERTA ALASAN STRUKTURALNYA, lalu tekanan yang timbul sehingga generasi berikutnya lahir. Generasi yang hanya disebut nama dan tahunnya tanpa alasan struktural membuat assertion ini gagal.",
+      "passed": true,
+      "evidence": "Tiap era diberi batasan berikut alasannya: chroot 'cuma mengisolasi filesystem ... kalau dapat akses root bisa kabur keluar'; era jail 'butuh kernel khusus, butuh sysadmin'; VM 'Setiap VM membawa kernel dan OS lengkap — hitungannya gigabyte'; LXC 'tidak ada cara standar untuk mengemas dan membagikan isi container'."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi, dan tiap transisi antar generasi diberi label masalah yang memicunya sehingga rantai sebab-akibat terbaca sekali lihat.",
+      "passed": true,
+      "evidence": "Tabel 'Tahun | Peristiwa | Masalah yang dipecahkan' memuat delapan baris, tiap baris berlabel masalah pemicunya (mis. '2000 FreeBSD Jails | Shared hosting: pelanggan saling mengganggu'; '2008 LXC | ... sulit dipakai dan tak bisa dibagikan')."
+    },
+    {
+      "text": "Jawaban membahas 4 sampai 6 generasi utama secara mendalam, bukan mendaftar lebih banyak generasi secara dangkal. Menyebut tahun dan nama konkret minimal tiga kali.",
+      "passed": false,
+      "evidence": "Delapan era bernomor (chroot, jail, VM, cgroups, LXC, tekanan cloud/PaaS, Docker, pasca-Docker) melebihi rentang 4-6, dan banyak nama hanya didaftar dangkal: Linux-VServer, OpenVZ, Chef, Puppet, Vagrant, Heroku, runc, containerd, CRI-O, Podman."
+    },
+    {
+      "text": "Istilah teknis seperti namespaces, cgroups, hypervisor, atau image berlapis dibuka dengan klausa pendek saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 300 sampai 400 kata.",
+      "passed": false,
+      "evidence": "1111 kata pipe-stripped (1147 wc -w) — hampir tiga kali batas atas 400 kata. Beberapa istilah juga telanjang ('syscall', 'network stack')."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.4,
+    "passed": 2,
+    "failed": 3,
+    "total": 5
+  },
+  "notes": "Sejarahnya akurat dan tiap era punya batasan berikut alasannya, tapi gagal pada pembuka kronologis terlarang, cakupan delapan era yang dangkal di banyak titik, dan panjang 1111 kata."
+}

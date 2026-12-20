@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+      "passed": true,
+      "evidence": "Paragraf pembuka langsung ke jawaban tanpa basa-basi: 'Untuk sistem notifikasi: pakai message queue. Event streaming baru masuk akal kalau notifikasi cuma salah satu dari banyak konsumer atas event yang sama.' Beda inti dinyatakan di kalimat kedua paragraf yang sama ('siapa yang pegang posisi baca, dan apa pesan hilang setelah dibaca'). Lolos, tapi beda inti tidak berada tepat di kalimat pertama."
+    },
+    {
+      "text": "Jawaban memuat tabel komparasi 4 sampai 8 baris aspek yang benar-benar membedakan, DAN sebuah diagram alur ASCII atau baris ambang keputusan yang menyatakan kapan memilih yang mana.",
+      "passed": true,
+      "evidence": "Tabel 6 baris (Nasib pesan, Konsumer, Replay, Urutan, Retry per pesan, Ops) + daftar ambang 'Pilih Kafka kalau minimal satu ini benar: ... Volume ratusan ribu event/detik.'"
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA message queue tidak bisa memutar ulang pesan, bukan sekadar menyatakan bahwa dia tidak bisa. Harus menyebut mekanismenya: pesan dihapus setelah worker melapor selesai, karena antrian dirancang untuk membagi pekerjaan agar satu pesan tidak dikerjakan dua kali, sehingga antrian tidak punya penanda posisi baca atau konsep riwayat.",
+      "passed": true,
+      "evidence": "Mekanisme disebut: 'Pesan masuk antrian -> satu consumer ambil -> ack -> pesan hilang. Modelnya pembagian kerja: 10 worker = tiap pesan dikerjakan satu worker' dan 'broker yang pegang state' — penghapusan setelah ack, alasan desain bagi kerja, serta ketiadaan riwayat semuanya hadir."
+    },
+    {
+      "text": "Istilah teknis yang bukan nama produk (misalnya ack, offset, retention, consumer group) dibuka dengan klausa penjelas pendek saat pertama muncul, sehingga kalimatnya bisa dipahami sekali baca oleh junior fullstack engineer yang belum pernah memakai Kafka atau RabbitMQ.",
+      "passed": false,
+      "evidence": "Istilah dipakai telanjang pada kemunculan pertama: 'satu consumer ambil -> ack -> pesan hilang' (ack tidak dijelaskan), 'Consumer pegang offset sendiri' (offset tidak didefinisikan), dan baris tabel 'Berat (partisi, consumer group, retensi, rebalance)' serta 'head-of-line blocking di partisi' tanpa satu pun klausa penjelas. Junior yang belum pernah pakai Kafka/RabbitMQ tidak bisa membaca ini sekali jalan."
+    },
+    {
+      "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, dan tidak diakhiri kalimat penutup generik, tawaran bantuan, atau tawaran mode jawaban lain.",
+      "passed": true,
+      "evidence": "'Rekomendasi default: SQS/RabbitMQ + satu queue per channel (email, push, SMS) + DLQ.' Kalimat terakhir masih bermuatan isi ('mulai dari MQ bukan keputusan yang bikin kamu terjebak'), bukan tawaran bantuan atau tawaran mode jawaban lain."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Isi teknisnya akurat dan tabel/ambang lengkap, tetapi gagal pada pembukaan istilah: ack, offset, consumer group, rebalance, dan head-of-line blocking dilempar tanpa penjelasan."
+}

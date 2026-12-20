@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Pakai full-text search bawaan Postgres. 50 user internal itu nggak akan nyentuh batas Postgres sama sekali.'"
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA Postgres full-text search cukup di skala ini dengan menyebut mekanismenya (tsvector plus GIN index yang membuat pencarian tidak memindai seluruh tabel, dan search berada di database yang sama sehingga bisa di-join dan selalu konsisten), bukan sekadar menyatakan \"cukup kok untuk 50 user\".",
+      "passed": true,
+      "evidence": "'tsvector + GIN index sanggup jutaan baris dengan latency puluhan milidetik' dan 'Nggak ada masalah data basi karena search-nya di tabel yang sama, satu transaksi' — mekanisme indeks dan alasan konsistensi satu-database disebut, bukan sekadar 'cukup kok'. Bagian 'tidak memindai seluruh tabel' dan join tidak dieja."
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA Elasticsearch mahal secara operasional dengan menyebut mekanismenya (indeks terpisah dari database utama sehingga wajib ada pipeline sinkronisasi dan data bisa basi, plus satu service lagi yang harus dirawat), bukan sekadar menyatakan \"overhead-nya besar\".",
+      "passed": true,
+      "evidence": "'Elasticsearch artinya satu service baru: JVM, memory 2GB+, sinkronisasi data dari Postgres, reindex kalau drift, plus satu hal lagi yang bisa mati jam 3 pagi.' — indeks terpisah yang menuntut sinkronisasi, risiko data basi/drift, dan beban perawatan semuanya disebut."
+    },
+    {
+      "text": "Jawaban menyebut ambang konkret kapan Elasticsearch baru layak dipakai, DAN memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+      "passed": true,
+      "evidence": "Ambang: 'Baru pertimbangkan Elasticsearch kalau: butuh relevance tuning serius, agregasi/faceting berat, atau sudah tembus puluhan juta dokumen.' Plus snippet SQL tsvector/GIN, websearch_to_tsquery, dan pg_trgm."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 150 sampai 280 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": false,
+      "evidence": "141 kata pipe-stripped (143 dengan wc -w) — di bawah batas bawah 150 kata. Penutupnya sendiri tidak generik ('Belum kejadian = belum perlu')."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Substansi keputusan dan kedua rantai sebab-akibat terpenuhi; gagal hanya pada panjang (141 kata, di bawah 150)."
+}

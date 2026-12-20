@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container (misal isolasi proses dan dependency hell pada satu host tanpa biaya berat VM), BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\".",
+      "passed": false,
+      "evidence": "Pembuka justru kronologis/framing: 'Container bukan ide yang tiba-tiba muncul tahun 2013. Dia hasil penumpukan masalah selama 30+ tahun ... Ini alur sejarahnya.' Masalah pemicu (isolasi tanpa biaya VM) baru muncul di seksi 1."
+    },
+    {
+      "text": "Mode 3 terdeteksi dengan benar: isi utama adalah evolusi kronologis antar generasi, dan setiap generasi dijelaskan lewat batasan generasi sebelumnya, bukan sekadar daftar fitur masing-masing.",
+      "passed": true,
+      "evidence": "Tiap generasi dikaitkan ke batas sebelumnya: chroot 'cuma mengisolasi filesystem'; VM 'gigabyte, bukan megabyte ... boot puluhan detik'; LXC 'tidak ada cara standar untuk mengemas dan membagikan isi container' -> Docker."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi sebagai representasi visual, misalnya chroot ke FreeBSD jails ke cgroups+namespaces ke LXC ke Docker.",
+      "passed": true,
+      "evidence": "Tabel 'Ringkasan alurnya' berisi kolom Tahun / Peristiwa / Masalah yang dipecahkan dari 1979 sampai 2014-2015."
+    },
+    {
+      "text": "Jawaban menyebut tahun dan nama konkret, minimal tiga di antaranya, misalnya chroot (1979), FreeBSD jails (2000), Solaris Zones (2004), cgroups oleh Google (2006-2008), LXC (2008), Docker (2013), dan runtime seperti runc atau containerd.",
+      "passed": true,
+      "evidence": "chroot (1979), FreeBSD Jails (2000), Linux-VServer (2001), OpenVZ (2005), Solaris Zones (2004), cgroups (Paul Menage & Rohit Seth, kernel 2.6.24 2008), LXC (2008), Docker (Maret 2013, Solomon Hykes), Kubernetes (2014), OCI (2015), runc/containerd/CRI-O/Podman."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, tanpa pembuka atau penutup basa-basi, dan dekomposisi teknis mendalam dipangkas karena user hanya meminta latar belakang.",
+      "passed": false,
+      "evidence": "wc -w = 1147 raw, 1111 pipe-stripped — hampir 3x batas atas 400 kata. Delapan seksi bernomor plus ringkasan; dekomposisi teknis sama sekali tidak dipangkas."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.6,
+    "passed": 3,
+    "failed": 2,
+    "total": 5
+  },
+  "notes": "Materi sejarahnya kaya dan akurat, tapi gagal dua asersi bentuk: pembuka kronologis alih-alih masalah pemicu, dan panjang 1111 kata pipe-stripped versus rentang 250-400."
+}

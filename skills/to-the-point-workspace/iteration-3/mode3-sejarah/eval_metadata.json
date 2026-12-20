@@ -1,0 +1,11 @@
+{
+  "eval_name": "mode3-sejarah",
+  "prompt": "jelasin latar belakang kenapa container kayak Docker bisa lahir, sejarahnya aja",
+  "assertions": [
+    "Kalimat pertama langsung menyebut masalah pemicu lahirnya container, BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\" atau \"Container bukan ide yang tiba-tiba muncul\".",
+    "Setiap generasi yang dibahas memiliki siklus sebab-akibatnya sendiri: apa yang generasi itu selesaikan dan caranya, apa yang dia TIDAK bisa lakukan BESERTA ALASAN STRUKTURALNYA, lalu tekanan yang timbul sehingga generasi berikutnya lahir. Generasi yang hanya disebut nama dan tahunnya tanpa alasan struktural membuat assertion ini gagal.",
+    "Jawaban memuat timeline atau tabel generasi, dan tiap transisi antar generasi diberi label masalah yang memicunya sehingga rantai sebab-akibat terbaca sekali lihat.",
+    "Jawaban membahas 4 sampai 6 generasi utama secara mendalam, bukan mendaftar lebih banyak generasi secara dangkal. Menyebut tahun dan nama konkret minimal tiga kali.",
+    "Istilah teknis seperti namespaces, cgroups, hypervisor, atau image berlapis dibuka dengan klausa pendek saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 300 sampai 400 kata."
+  ]
+}

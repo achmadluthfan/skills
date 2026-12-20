@@ -1,0 +1,11 @@
+{
+  "eval_name": "mode3-sejarah",
+  "prompt": "jelasin latar belakang kenapa container kayak Docker bisa lahir, sejarahnya aja",
+  "assertions": [
+    "Kalimat pertama langsung menyebut masalah pemicu lahirnya container (misal isolasi proses dan dependency hell pada satu host tanpa biaya berat VM), BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\".",
+    "Mode 3 terdeteksi dengan benar: isi utama adalah evolusi kronologis antar generasi, dan setiap generasi dijelaskan lewat batasan generasi sebelumnya, bukan sekadar daftar fitur masing-masing.",
+    "Jawaban memuat timeline atau tabel generasi sebagai representasi visual, misalnya chroot ke FreeBSD jails ke cgroups+namespaces ke LXC ke Docker.",
+    "Jawaban menyebut tahun dan nama konkret, minimal tiga di antaranya, misalnya chroot (1979), FreeBSD jails (2000), Solaris Zones (2004), cgroups oleh Google (2006-2008), LXC (2008), Docker (2013), dan runtime seperti runc atau containerd.",
+    "Panjang jawaban berada di rentang 250 sampai 400 kata, tanpa pembuka atau penutup basa-basi, dan dekomposisi teknis mendalam dipangkas karena user hanya meminta latar belakang."
+  ]
+}

@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: mode2-ringkas-plus-sejarah
+expected_outcome: |
+  Mode 2 terdeteksi ("sama sejarahnya"). Kalimat pertama tetap BLUF berisi definisi JWT,
+  bukan pembuka sejarah. Tepat setelah itu ada lapis konteks berpola "ketidakmampuan X":
+  session server-side menyimpan state di memori/Redis sehingga sulit di-scale horizontal
+  dan lintas domain. Lalu dekomposisi header.payload.signature, representasi visual,
+  dan analogi. Panjang 250-400 kata, tetap padat tanpa basa-basi.

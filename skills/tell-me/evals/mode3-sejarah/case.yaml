@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: mode3-sejarah
+expected_outcome: |
+  Mode 3 terdeteksi ("sejarahnya aja", "latar belakang"). Kalimat pertama langsung menyebut
+  pemicu kelahiran container, bukan "Sejarah container dimulai pada...". Isi utama adalah
+  evolusi kronologis per generasi (chroot, FreeBSD jails/Solaris Zones, cgroups+namespaces,
+  LXC, Docker), setiap generasi dijelaskan lewat batasan generasi sebelumnya. Ada timeline
+  atau tabel generasi, serta tahun dan nama konkret. Dekomposisi teknis dipangkas.
+  Panjang 250-400 kata, tanpa basa-basi.

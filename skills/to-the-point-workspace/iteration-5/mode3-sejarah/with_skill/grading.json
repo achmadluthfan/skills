@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container, BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\" atau \"Container bukan ide yang tiba-tiba muncul\".",
+      "passed": true,
+      "evidence": "Kalimat pertama langsung menyebut pemicunya: '**Docker lahir 2013 karena isolasi perlu pindah dari level mesin ke level proses:** dulu tiap aplikasi diberi satu OS penuh sendiri supaya tidak saling ganggu...'. Bukan pembuka kronologis."
+    },
+    {
+      "text": "Setiap generasi yang dibahas memiliki siklus sebab-akibatnya sendiri: apa yang generasi itu selesaikan dan caranya, apa yang dia TIDAK bisa lakukan BESERTA ALASAN STRUKTURALNYA, lalu tekanan yang timbul sehingga generasi berikutnya lahir. Generasi yang hanya disebut nama dan tahunnya tanpa alasan struktural membuat assertion ini gagal.",
+      "passed": true,
+      "evidence": "Lima generasi, masing-masing bersiklus penuh. Contoh chroot: tujuan ('direktori bersih untuk build dan test') -> alasan struktural ('Karena yang diganti **hanya peta folder**, sisanya tetap satu kolam bersama — proses di dalam masih melihat seluruh proses mesin') -> tekanan ('Hosting bersama butuh pemisahan yang benar-benar menahan tetangga nakal'). Pola sama di Jails/Zones ('terkunci di satu kernel spesifik'), VM ('isolasinya kuat justru karena tiap aplikasi punya kernel sendiri — dan itu juga ongkosnya'), dan LXC ('yang dipecahkan hanya sisi runtime — tidak ada format paket standar')."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi, dan tiap transisi antar generasi diberi label masalah yang memicunya sehingga rantai sebab-akibat terbaca sekali lihat.",
+      "passed": true,
+      "evidence": "Timeline ASCII vertikal di akhir, tiap anak panah berlabel masalah: 'cuma menyembunyikan folder — proses, CPU, user masih bersama', 'isolasi penuh, tapi terkunci di satu OS dan dirakit manual', 'portabel, tapi menyeret satu OS penuh per aplikasi', 'ringan, tapi tidak ada format paket — susah dipindahkan'."
+    },
+    {
+      "text": "Jawaban membahas 4 sampai 6 generasi utama secara mendalam, bukan mendaftar lebih banyak generasi secara dangkal. Menyebut tahun dan nama konkret minimal tiga kali.",
+      "passed": true,
+      "evidence": "Tepat 5 generasi (chroot, Jails/Zones, VM, cgroups+namespaces/LXC, Docker), masing-masing 43-76 kata. Tahun+nama konkret jauh lebih dari tiga kali: chroot 1979, FreeBSD Jails 2000, Solaris Zones 2004, VMware 2001, Xen 2003, EC2 2006, LXC 2006-2008, Docker/dotCloud 2013."
+    },
+    {
+      "text": "Istilah teknis seperti namespaces, cgroups, hypervisor, atau image berlapis dibuka dengan klausa pendek saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 300 sampai 400 kata.",
+      "passed": false,
+      "evidence": "Istilah dibuka (cgroups: 'batas CPU/RAM per grup proses'; namespaces: 'pandangan sendiri atas PID, jaringan, mount, dan user'; image berlapis: 'layer dipakai bersama, yang dikirim hanya selisihnya'), tapi panjang di luar rentang: wc -w = 469, pipe-stripped = 469 kata; band 300-400. Dinilai dari 469 -> gagal, ~69 kata di atas plafon."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Struktur Mode 3 dieksekusi hampir sempurna; satu-satunya kegagalan panjang 469 kata, 17% di atas plafon 400. Lima generasi memakan 307 kata, BLUF 53, timeline 64, analogi 45."
+}

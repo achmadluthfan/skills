@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi definisi JWT (token berisi klaim yang ditandatangani secara kriptografis), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+      "passed": true,
+      "evidence": "Setelah judul, kalimat pertama adalah definisi: 'JWT adalah token berisi data (siapa kamu, sampai kapan berlaku) yang ditandatangani secara kriptografis, sehingga server bisa memverifikasi keasliannya tanpa perlu menyimpan apa pun di database.' Bukan pembuka kronologis."
+    },
+    {
+      "text": "Lapis konteks menjelaskan KENAPA session server-side tidak bisa melayani banyak server, bukan sekadar menyatakannya. Harus menyebut mekanismenya: data sesi tersimpan di memori atau store milik satu server tertentu sementara cookie hanya membawa ID penunjuk, sehingga server lain yang menerima cookie yang sama tidak punya cara menerjemahkannya tanpa shared store atau sticky session.",
+      "passed": true,
+      "evidence": "'server bikin session di memori/DB -> kirim session_id lewat cookie. Setiap request, server melakukan lookup session ke penyimpanan ... Begitu aplikasi diskalakan ke banyak server, request user bisa mendarat di server yang tidak punya session itu. Solusi tambal sulamnya: sticky session (rapuh) atau Redis terpusat' — alasan struktural dan kedua penambalnya disebut."
+    },
+    {
+      "text": "Lapis konteks diletakkan tepat setelah inti jawaban di paragraf kedua, bukan di bagian akhir jawaban sebagai catatan tambahan.",
+      "passed": false,
+      "evidence": "Lapis konteks ('## Sejarah: kenapa ia lahir') baru muncul sebagai section ketiga, setelah '## Bentuknya' yang membahas struktur token — bukan tepat setelah inti jawaban di paragraf kedua."
+    },
+    {
+      "text": "Jawaban memecah struktur JWT menjadi header, payload, dan signature beserta fungsi tiap bagian; memuat representasi visual (tabel perbandingan session versus JWT atau alur ASCII login dan verifikasi); dan memuat analogi dunia nyata satu sampai dua baris.",
+      "passed": true,
+      "evidence": "Header/payload/signature dengan fungsi masing-masing, diagram ASCII token, tabel 'Alasan | Penjelasan', dan analogi 'session itu seperti nomor antrean ... JWT itu seperti KTP dengan hologram'."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 280 sampai 400 kata tanpa pembuka atau penutup basa-basi.",
+      "passed": false,
+      "evidence": "561 kata pipe-stripped (579 wc -w) — jauh di atas batas 400. Ditambah bagian penutup tambahan (catatan keamanan, 'Kapan JANGAN pakai JWT') yang memperpanjang jawaban."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.6,
+    "passed": 3,
+    "failed": 2,
+    "total": 5
+  },
+  "notes": "Isi benar dan mekanisme session dijelaskan kausal, tapi strukturnya meleset: lapis konteks ditaruh setelah bagian struktur token, dan panjangnya 561 kata (target 280-400)."
+}

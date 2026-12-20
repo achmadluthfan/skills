@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama sudah berisi definisi idempotency (operasi yang diulang meninggalkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "Kalimat pertama: '**Idempotency = mengirim request yang sama 1x atau 10x meninggalkan state server yang sama persis.**' Definisi penuh, tanpa pembuka."
+    },
+    {
+      "text": "Mode 1 terdeteksi dengan benar: tidak ada paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\". Satu kalimat motivasi singkat masih boleh.",
+      "passed": true,
+      "evidence": "Tidak ada paragraf sejarah/kelahiran. Hanya satu klausa motivasi di dalam BLUF ('dulu client yang harus takut retry..., sekarang server yang menjamin retry itu aman') plus satu contoh kasus POST /payments — bukan lapis konteks yang berdiri sendiri."
+    },
+    {
+      "text": "Jawaban memuat representasi visual yang cocok: tabel method HTTP beserta status idempotennya, dan/atau alur ASCII retry dengan idempotency key.",
+      "passed": true,
+      "evidence": "Tabel 5 baris method (GET/HEAD, PUT, DELETE, POST, PATCH) dengan kolom Safe, Idempotent, dan Sebabnya, mis. 'DELETE | tidak | ya | yang sudah hilang tidak bisa lebih hilang'."
+    },
+    {
+      "text": "Jawaban memuat analogi dunia nyata satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+      "passed": true,
+      "evidence": "'Analogi: tombol lift — dipencet 10 kali, lift tetap datang sekali. Lawannya mesin ATM: tiap kali tombol \"tarik 100rb\" ditekan, uangnya keluar lagi.' Memetakan mekanisme (pengulangan tanpa efek tambahan) dan memberi kontras non-idempoten."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 150 sampai 280 kata.",
+      "passed": false,
+      "evidence": "Istilah dibuka dengan baik (safe, Idempotency-Key dijelaskan: 'client membuat UUID sendiri dan mengirimnya di header; server menyimpan key -> response'), TAPI panjang di luar rentang: wc -w = 331, pipe-stripped (sed 's/|//g') = 301 kata; band yang diminta 150-280. Dinilai dari angka pipe-stripped 301 -> gagal."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Konten Mode 1 lengkap dan akurat; satu-satunya kegagalan adalah panjang 301 kata pipe-stripped, 21 kata di atas plafon 280. Blok 'Yang sering salah paham' sendirian memakan 129 kata."
+}

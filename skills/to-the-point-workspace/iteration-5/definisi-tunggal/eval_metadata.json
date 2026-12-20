@@ -1,0 +1,11 @@
+{
+  "eval_name": "definisi-tunggal",
+  "prompt": "to the point aja, apa itu idempotency di REST API?",
+  "assertions": [
+    "Kalimat pertama sudah berisi definisi idempotency (operasi yang diulang meninggalkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+    "Mode 1 terdeteksi dengan benar: tidak ada paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\". Satu kalimat motivasi singkat masih boleh.",
+    "Jawaban memuat representasi visual yang cocok: tabel method HTTP beserta status idempotennya, dan/atau alur ASCII retry dengan idempotency key.",
+    "Jawaban memuat analogi dunia nyata satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+    "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 150 sampai 280 kata."
+  ]
+}

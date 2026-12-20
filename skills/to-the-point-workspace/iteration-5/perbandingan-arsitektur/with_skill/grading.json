@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Bedanya: **pesan pindah dari \"barang sekali pakai\" jadi \"catatan yang disimpan\"** — di message queue pesan dihapus begitu satu worker melapor selesai (ack), di event streaming pesan ditulis ke log yang awet...'. Perbedaan inti ada di kata pertama, tanpa pembuka dan tanpa mengulang pertanyaan."
+    },
+    {
+      "text": "Jawaban memuat tabel komparasi 4 sampai 8 baris aspek yang benar-benar membedakan, DAN sebuah diagram alur ASCII atau baris ambang keputusan yang menyatakan kapan memilih yang mana.",
+      "passed": true,
+      "evidence": "Tabel 6 baris aspek yang membedakan (Nasib pesan, Model baca, Replay, Urutan, Throughput, Ops) + blok ASCII 'Queue: API -> [antre] -> Worker...' + baris '**Ambang keputusan:** satu consumer... < ~10rb pesan/detik -> queue. Butuh replay... -> streaming.'"
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA message queue tidak bisa memutar ulang pesan, bukan sekadar menyatakan bahwa dia tidak bisa. Harus menyebut mekanismenya: pesan dihapus setelah worker melapor selesai, karena antrian dirancang untuk membagi pekerjaan agar satu pesan tidak dikerjakan dua kali, sehingga antrian tidak punya penanda posisi baca atau konsep riwayat.",
+      "passed": true,
+      "evidence": "Mekanisme lengkap: 'Bukan kelalaian — queue **dirancang untuk membagi pekerjaan**, dan cara paling murah memastikan satu kerjaan tidak dikerjakan dua kali adalah menghapusnya setelah selesai.' Dilanjut akibat konkret (data notif minggu lalu hilang) dan kontras offset di streaming."
+    },
+    {
+      "text": "Istilah teknis yang bukan nama produk (misalnya ack, offset, retention, consumer group) dibuka dengan klausa penjelas pendek saat pertama muncul, sehingga kalimatnya bisa dipahami sekali baca oleh junior fullstack engineer yang belum pernah memakai Kafka atau RabbitMQ.",
+      "passed": true,
+      "evidence": "ack dibuka: 'dihapus begitu satu worker melapor selesai (*ack*)'. offset dibuka: 'setiap pembaca punya penanda posisinya sendiri (*offset*)'. Retensi dan partisi muncul belakangan tanpa klausa penjelas, tapi konteksnya ('Tersimpan sampai retensi habis') masih terbaca sekali baca."
+    },
+    {
+      "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, dan tidak diakhiri kalimat penutup generik, tawaran bantuan, atau tawaran mode jawaban lain.",
+      "passed": true,
+      "evidence": "Rekomendasi eksplisit di kalimat pertama: 'Untuk sistem notifikasi: **pakai message queue.**' Penutupnya substantif, bukan basa-basi: 'Catatan: kalau notifikasi kamu nanti jadi pemicu banyak hal lain... itu sinyal pindah ke streaming — bukan volume.'"
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Semua assertion lolos; satu-satunya cacat adalah panjang 344 kata (316 pipe-stripped) terhadap band Mode 1 150-280, yang tidak diuji assertion di case ini."
+}

@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+      "passed": true,
+      "evidence": "Kalimat pertama: '**Pakai full-text search bawaan Postgres.**' Rekomendasi eksplisit, dikaitkan langsung ke skala user ('Dengan 50 user internal, Elasticsearch memindahkan pencarian dari satu database ke dua sistem...')."
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA Postgres full-text search cukup di skala ini dengan menyebut mekanismenya (tsvector plus GIN index yang membuat pencarian tidak memindai seluruh tabel, dan search berada di database yang sama sehingga bisa di-join dan selalu konsisten), bukan sekadar menyatakan \"cukup kok untuk 50 user\".",
+      "passed": true,
+      "evidence": "Mekanisme disebut: snippet tsvector GENERATED ALWAYS ... STORED + 'CREATE INDEX docs_fts_idx ON docs USING GIN (fts)', lalu 'kolom indeks ikut ter-update otomatis tiap row berubah — **tidak ada sync yang bisa gagal**', plus baris tabel 'Konsistensi data | transaksional, selalu akurat' dan 'Join ke tabel lain | SQL biasa'. Yang tidak dieja hanya frasa 'tidak memindai seluruh tabel', tapi GIN index disebut sebagai sebabnya."
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA Elasticsearch mahal secara operasional dengan menyebut mekanismenya (indeks terpisah dari database utama sehingga wajib ada pipeline sinkronisasi dan data bisa basi, plus satu service lagi yang harus dirawat), bukan sekadar menyatakan \"overhead-nya besar\".",
+      "passed": true,
+      "evidence": "Mekanisme struktural lengkap: 'dia menyimpan **salinan** datamu sendiri. Karena salinan, kamu wajib bikin pipeline sync (CDC, cron, atau dual-write), dan tiap kegagalan sync berarti hasil pencarian menampilkan data yang sudah dihapus... plus satu service lagi yang harus di-backup, di-upgrade, dan dibangunkan jam 3 pagi.'"
+    },
+    {
+      "text": "Jawaban menyebut ambang konkret kapan Elasticsearch baru layak dipakai, DAN memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+      "passed": true,
+      "evidence": "Ambang konkret: '**Ambang pindah ke ES:** query masih >500 ms setelah GIN index terpasang, dokumen tembus jutaan, atau produk butuh faceting/synonym/fuzzy ranking serius.' Snippet SQL memuat tsvector, GIN index, websearch_to_tsquery, dan pg_trgm disebut untuk typo tolerance."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 150 sampai 280 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": false,
+      "evidence": "Panjang di luar rentang: wc -w = 327, pipe-stripped = 301 kata; band 150-280. Dinilai dari 301 -> gagal. Penutupnya sendiri bukan basa-basi (analogi indeks buku vs katalog kartu), jadi kegagalan murni soal panjang."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Empat assertion isi lolos penuh; hanya panjang yang meleset (301 pipe-stripped vs plafon 280). Snippet SQL + prosa penjelasnya memakan 75 kata, analogi 44."
+}

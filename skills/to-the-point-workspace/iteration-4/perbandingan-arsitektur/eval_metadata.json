@@ -1,0 +1,11 @@
+{
+  "eval_name": "perbandingan-arsitektur",
+  "prompt": "jawab to the point, apa bedanya message queue sama event streaming platform? gw lagi mau mutusin buat sistem notifikasi",
+  "assertions": [
+    "Kalimat pertama langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+    "Jawaban memuat tabel komparasi 4 sampai 8 baris aspek yang benar-benar membedakan, DAN sebuah diagram alur ASCII atau baris ambang keputusan yang menyatakan kapan memilih yang mana.",
+    "Jawaban menjelaskan KENAPA message queue tidak bisa memutar ulang pesan, bukan sekadar menyatakan bahwa dia tidak bisa. Harus menyebut mekanismenya: pesan dihapus setelah worker melapor selesai, karena antrian dirancang untuk membagi pekerjaan agar satu pesan tidak dikerjakan dua kali, sehingga antrian tidak punya penanda posisi baca atau konsep riwayat.",
+    "Istilah teknis yang bukan nama produk (misalnya ack, offset, retention, consumer group) dibuka dengan klausa penjelas pendek saat pertama muncul, sehingga kalimatnya bisa dipahami sekali baca oleh junior fullstack engineer yang belum pernah memakai Kafka atau RabbitMQ.",
+    "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, dan tidak diakhiri kalimat penutup generik, tawaran bantuan, atau tawaran mode jawaban lain."
+  ]
+}

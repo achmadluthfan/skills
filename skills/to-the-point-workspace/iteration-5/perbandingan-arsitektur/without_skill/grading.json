@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+      "passed": false,
+      "evidence": "Kalimat pertama adalah rekomendasi, bukan perbedaan inti: '**Untuk sistem notifikasi: pakai message queue.**' Pernyataan perbedaan inti baru muncul di paragraf ketiga ('Beda intinya satu hal: siapa yang pegang posisi baca...')."
+    },
+    {
+      "text": "Jawaban memuat tabel komparasi 4 sampai 8 baris aspek yang benar-benar membedakan, DAN sebuah diagram alur ASCII atau baris ambang keputusan yang menyatakan kapan memilih yang mana.",
+      "passed": true,
+      "evidence": "Tabel 6 baris aspek pembeda (Nasib pesan, Konsumer, Replay, Urutan, Retry per pesan, Ops) + daftar ambang keputusan eksplisit: '**Pilih Kafka kalau** minimal satu ini benar: ...'"
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA message queue tidak bisa memutar ulang pesan, bukan sekadar menyatakan bahwa dia tidak bisa. Harus menyebut mekanismenya: pesan dihapus setelah worker melapor selesai, karena antrian dirancang untuk membagi pekerjaan agar satu pesan tidak dikerjakan dua kali, sehingga antrian tidak punya penanda posisi baca atau konsep riwayat.",
+      "passed": true,
+      "evidence": "Mekanismenya disebut: 'Pesan masuk antrian -> satu consumer ambil -> ack -> **pesan hilang**. Modelnya *pembagian kerja*: 10 worker = tiap pesan dikerjakan satu worker', dikontraskan dengan 'Consumer pegang **offset** sendiri, baca tanpa menghapus'. Kausalitasnya tersirat, bukan dieja, tapi semua elemen mekanisme yang diminta hadir."
+    },
+    {
+      "text": "Istilah teknis yang bukan nama produk (misalnya ack, offset, retention, consumer group) dibuka dengan klausa penjelas pendek saat pertama muncul, sehingga kalimatnya bisa dipahami sekali baca oleh junior fullstack engineer yang belum pernah memakai Kafka atau RabbitMQ.",
+      "passed": false,
+      "evidence": "Istilah dilempar mentah: 'satu consumer ambil -> ack' (ack tidak dibuka), 'Consumer pegang **offset** sendiri' (offset tidak dibuka), ditambah DLQ, dead-letter queue, consumer group, rebalance, backfill, dan 'head-of-line blocking di partisi' tanpa klausa penjelas."
+    },
+    {
+      "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, dan tidak diakhiri kalimat penutup generik, tawaran bantuan, atau tawaran mode jawaban lain.",
+      "passed": true,
+      "evidence": "Rekomendasi konkret: '**Rekomendasi default:** SQS/RabbitMQ + satu queue per channel (email, push, SMS) + DLQ.' Penutupnya substantif ('mulai dari MQ bukan keputusan yang bikin kamu terjebak'), bukan tawaran bantuan."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.6,
+    "passed": 3,
+    "failed": 2,
+    "total": 5
+  },
+  "notes": "Isinya kompeten tapi gagal di dua hal gaya: BLUF bukan perbedaan inti, dan jargon (ack, offset, DLQ, rebalance, head-of-line blocking) tidak dibuka untuk pembaca junior. Panjang 391 kata (363 pipe-stripped)."
+}

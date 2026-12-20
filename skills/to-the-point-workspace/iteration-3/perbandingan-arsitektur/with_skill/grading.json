@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Untuk sistem notifikasi, message queue ... kirim notif itu pekerjaan sekali jalan, bukan aliran kejadian yang perlu dibaca ulang banyak pihak' — beda inti langsung ada di klausa pertama, tanpa pembuka."
+    },
+    {
+      "text": "Jawaban memuat tabel komparasi 4 sampai 8 baris aspek yang benar-benar membedakan, DAN sebuah diagram alur ASCII atau baris ambang keputusan yang menyatakan kapan memilih yang mana.",
+      "passed": true,
+      "evidence": "Tabel 6 baris (Nasib pesan, Pemegang posisi baca, Konsumer per pesan, Retry & dead-letter, Replay, Skala paralel) + baris ambang: 'Ambang keputusan: butuh retry + dead-letter per notifikasi -> queue. Baru pindah ke streaming kalau event yang sama (order.paid) harus dikonsumsi notif, analytics, dan audit sekaligus'."
+    },
+    {
+      "text": "Jawaban menjelaskan KENAPA message queue tidak bisa memutar ulang pesan, bukan sekadar menyatakan bahwa dia tidak bisa. Harus menyebut mekanismenya: pesan dihapus setelah worker melapor selesai, karena antrian dirancang untuk membagi pekerjaan agar satu pesan tidak dikerjakan dua kali, sehingga antrian tidak punya penanda posisi baca atau konsep riwayat.",
+      "passed": true,
+      "evidence": "Mekanisme lengkap: 'dirancang untuk membagi kerja. Satu pesan = satu tugas, dan broker yang mencatat siapa sedang mengerjakan apa. Begitu worker melapor \"sudah saya kerjakan\" (ack), pesannya dihapus ... pesan yang sudah di-ack hilang permanen, jadi tidak ada \"putar ulang kemarin\"'; tabel menegaskan pemegang posisi baca = broker (bukan offset konsumer)."
+    },
+    {
+      "text": "Istilah teknis yang bukan nama produk (misalnya ack, offset, retention, consumer group) dibuka dengan klausa penjelas pendek saat pertama muncul, sehingga kalimatnya bisa dipahami sekali baca oleh junior fullstack engineer yang belum pernah memakai Kafka atau RabbitMQ.",
+      "passed": true,
+      "evidence": "ack dibuka saat pertama muncul: 'worker melapor \"sudah saya kerjakan\" (ack)'; offset: 'konsumer menyimpan offset-nya sendiri — penanda \"aku sudah baca sampai baris ke-N\"'; retention: 'tetap ada sampai masa simpan habis'; dead-letter queue: '(tempat buangan pesan yang gagal terus)'."
+    },
+    {
+      "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, dan tidak diakhiri kalimat penutup generik, tawaran bantuan, atau tawaran mode jawaban lain.",
+      "passed": true,
+      "evidence": "Rekomendasi konkret 'message queue (RabbitMQ/SQS) hampir selalu jawabannya' + ambang pindah; ditutup analogi papan tugas dapur / buku catatan transaksi, tanpa kalimat penutup generik maupun tawaran bantuan."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Semua lima assertion terpenuhi; rantai sebab-akibat 'kenapa queue tak bisa replay' lengkap (bagi kerja -> ack -> hapus -> tak ada riwayat) dan tiap istilah (ack, offset, retensi, DLQ) dibuka pada kemunculan pertama."
+}

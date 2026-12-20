@@ -1,0 +1,514 @@
+{
+  "metadata": {
+    "skill_name": "to-the-point",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-10-30T10:10:46Z",
+    "evals_run": [
+      "definisi-tunggal",
+      "keputusan-teknis",
+      "mode2-ringkas-plus-sejarah",
+      "mode3-sejarah",
+      "perbandingan-arsitektur"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "definisi-tunggal",
+      "eval_name": "definisi-tunggal",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 30.9,
+        "tokens": 50595,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang menghasilkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi dan tanpa mengulang pertanyaan user.",
+          "passed": true,
+          "evidence": "'Idempotency = request identik yang dikirim berkali-kali meninggalkan state server akhir yang sama seperti dikirim sekali.' — definisi di kalimat pertama."
+        },
+        {
+          "text": "Mode 1 terdeteksi dengan benar: jawaban TIDAK memuat paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\" tanpa meminta sejarah. Satu kalimat motivasi singkat masih boleh.",
+          "passed": true,
+          "evidence": "Tidak ada paragraf sejarah/kelahiran; hanya satu baris motivasi 'Alasan utamanya: retry aman.'"
+        },
+        {
+          "text": "Jawaban memuat representasi visual yang cocok, yaitu tabel method HTTP (GET/PUT/DELETE/POST/PATCH beserta status idempotennya) dan/atau alur ASCII retry dengan idempotency key.",
+          "passed": true,
+          "evidence": "Ada tabel method (GET/HEAD, PUT, DELETE, POST, PATCH + alasan) DAN alur ASCII retry dengan Idempotency-Key."
+        },
+        {
+          "text": "Jawaban memuat analogi dunia nyata sepanjang satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+          "passed": true,
+          "evidence": "'Analogi: tombol lift. Dipencet sepuluh kali, lift tetap dipanggil sekali' — memetakan mekanisme, dikontraskan dengan tombol tambah-ke-keranjang."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 120 sampai 250 kata, sesuai rentang khas Mode 1.",
+          "passed": true,
+          "evidence": "wc -w = 236 raw, 212 setelah pipa tabel dibuang — di dalam rentang 120-250 kata."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "keputusan-teknis",
+      "eval_name": "keputusan-teknis",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 44.7,
+        "tokens": 51671,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+          "passed": true,
+          "evidence": "'Pakai full-text search bawaan Postgres.' sebagai kalimat pertama, eksplisit untuk ~50 user internal."
+        },
+        {
+          "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search atau relevance tuning, atau latensi query tertentu).",
+          "passed": true,
+          "evidence": "'Ambang pindah ke Elasticsearch: >10 juta dokumen, relevance tuning serius (synonym, boosting per field), faceted search agregat berat, atau search lintas banyak sumber data.'"
+        },
+        {
+          "text": "Jawaban menyebut biaya atau overhead operasional Elasticsearch (service tambahan, pipeline sinkronisasi, konsistensi eventual, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+          "passed": true,
+          "evidence": "'Elasticsearch cuma menambah satu service, satu pipeline sync, dan satu sumber kegagalan baru' plus baris tabel '+cluster, +JVM tuning, +monitoring' dan 'CDC/reindex, selalu bisa basi'."
+        },
+        {
+          "text": "Jawaban memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi konkret seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+          "passed": true,
+          "evidence": "Snippet SQL lengkap: tsvector generated column, 'CREATE INDEX ... USING GIN (fts)', 'websearch_to_tsquery', serta pg_trgm dan unaccent."
+        },
+        {
+          "text": "Panjang jawaban di bawah 300 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "wc -w = 273 raw, 243 pipe-stripped (<300); ditutup analogi forklift, bukan kalimat penutup generik."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "mode2-ringkas-plus-sejarah",
+      "eval_name": "mode2-ringkas-plus-sejarah",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 48.0,
+        "tokens": 52051,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi definisi JWT (token mandiri yang membawa klaim dan ditandatangani), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+          "passed": true,
+          "evidence": "Kalimat pertama mendefinisikan JWT: 'token berisi klaim (data identitas) dalam format JSON yang di-encode base64url dan ditandatangani secara kriptografis' — bukan pembuka kronologis."
+        },
+        {
+          "text": "Mode 2 terdeteksi dengan benar: ada lapis konteks berpola \"ketidakmampuan X\" yang menjelaskan batasan session server-side (state disimpan di memori atau Redis sehingga sulit scale horizontal, sticky session, dan lintas domain/service), diletakkan tepat setelah inti jawaban, bukan di akhir.",
+          "passed": true,
+          "evidence": "Paragraf kedua, tepat setelah inti: 'Ketidakmampuan session cookie klasik melayani banyak server sekaligus adalah pemicunya' lalu sticky session / Redis sebagai bottleneck + SPOF + cookie tidak lintas domain."
+        },
+        {
+          "text": "Jawaban memecah struktur JWT menjadi tiga bagian (header, payload, signature) dan menjelaskan fungsi tiap bagian secara ringkas.",
+          "passed": true,
+          "evidence": "Daftar tiga bagian: Header (algoritma HS256/RS256), Payload (sub, exp, iat, iss, aud, role), Signature (HMAC/RSA atas header.payload)."
+        },
+        {
+          "text": "Jawaban memuat representasi visual (tabel atau alur ASCII alur login/verifikasi token) DAN analogi dunia nyata satu sampai dua baris.",
+          "passed": true,
+          "evidence": "Ada blok ASCII struktur token + alur login/verifikasi DAN tabel Session vs JWT; analogi dua baris 'gelang festival berhologram' vs daftar tamu resepsionis."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, sesuai rentang khas Mode 2, dan tanpa pembuka atau penutup basa-basi.",
+          "passed": true,
+          "evidence": "wc -w = 376 raw, 356 pipe-stripped — di dalam rentang 250-400; tanpa pembuka atau penutup basa-basi (ditutup catatan teknis payload tidak dienkripsi + pola refresh token)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "mode3-sejarah",
+      "eval_name": "mode3-sejarah",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 53.9,
+        "tokens": 52442,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container (misal isolasi proses dan dependency hell pada satu host tanpa biaya berat VM), BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\".",
+          "passed": true,
+          "evidence": "'Docker lahir bukan karena teknologi isolasinya baru ... tapi karena tidak ada satu pun cara standar untuk mengemas dan mengirim aplikasi beserta seluruh dependensinya.' — masalah pemicu, bukan pembuka kronologis."
+        },
+        {
+          "text": "Mode 3 terdeteksi dengan benar: isi utama adalah evolusi kronologis antar generasi, dan setiap generasi dijelaskan lewat batasan generasi sebelumnya, bukan sekadar daftar fitur masing-masing.",
+          "passed": true,
+          "evidence": "Tiap generasi dijelaskan lewat batas generasi sebelumnya: chroot 'hanya menyembunyikan path ... bukan isolasi'; VM 'GB memori dan boot dalam hitungan menit'; Jails/Zones 'terkunci ke satu OS'; LXC 'tidak ada format image, tidak ada cara membagikannya' -> Docker."
+        },
+        {
+          "text": "Jawaban memuat timeline atau tabel generasi sebagai representasi visual, misalnya chroot ke FreeBSD jails ke cgroups+namespaces ke LXC ke Docker.",
+          "passed": true,
+          "evidence": "Blok ASCII timeline: 'chroot (1979) -> VM (1999) -> Jails/Zones (2000) -> namespaces+cgroups (2002-06) -> LXC (2008) -> Docker (2013) -> OCI/K8s (2015)' dengan label keterbatasan di bawah tiap tahap."
+        },
+        {
+          "text": "Jawaban menyebut tahun dan nama konkret, minimal tiga di antaranya, misalnya chroot (1979), FreeBSD jails (2000), Solaris Zones (2004), cgroups oleh Google (2006-2008), LXC (2008), Docker (2013), dan runtime seperti runc atau containerd.",
+          "passed": true,
+          "evidence": "chroot (1979), FreeBSD Jails (2000, Poul-Henning Kamp), Solaris Zones (2004), cgroups (2006, Paul Menage & Rohit Seth, Google/Borg), LXC (2008, IBM), Docker (Maret 2013, Solomon Hykes), OCI 2015 + runc/containerd."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, tanpa pembuka atau penutup basa-basi, dan dekomposisi teknis mendalam dipangkas karena user hanya meminta latar belakang.",
+          "passed": true,
+          "evidence": "wc -w = 350 (tidak ada tabel pipa) — di dalam rentang 250-400; tanpa pembuka/penutup basa-basi, dekomposisi teknis dipangkas menjadi satu baris per generasi."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "perbandingan-arsitektur",
+      "eval_name": "perbandingan-arsitektur",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 44.5,
+        "tokens": 51771,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+          "passed": true,
+          "evidence": "Kalimat pertama: 'Message queue = antrian pekerjaan (pesan hilang begitu di-ack); event streaming platform = log append-only yang bisa diputar ulang oleh banyak consumer independen.' — langsung perbedaan inti, tanpa pembuka."
+        },
+        {
+          "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 8 baris aspek yang membandingkan message queue dengan event streaming, dan tidak ada baris yang jawabannya sama persis di kedua kolom.",
+          "passed": true,
+          "evidence": "Satu tabel markdown dengan 7 baris aspek (Model baca, Setelah dikonsumsi, Replay, Multi-consumer, Routing per-pesan, Throughput, Beban ops); tiap baris berbeda di kedua kolom."
+        },
+        {
+          "text": "Jawaban menyebutkan keterbatasan hakiki message queue (pesan habis setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang) sebagai alasan event streaming ada. Satu kalimat sudah cukup karena ini Mode 1.",
+          "passed": true,
+          "evidence": "'Ketidakmampuan message queue menyimpan pesan setelah dikonsumsi bikin satu bug di worker = notifikasi hilang permanen; streaming platform menahan pesan berdasarkan retention time' — satu kalimat."
+        },
+        {
+          "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+          "passed": true,
+          "evidence": "'Ambang keputusannya: push/email/SMS dengan retry, priority, dan delayed delivery -> message queue' dan default eksplisit 'Untuk sistem notifikasi, default-nya message queue'."
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\" atau tawaran bantuan lanjutan, dan tidak menawarkan mode jawaban lain.",
+          "passed": true,
+          "evidence": "Berakhir dengan analogi loket antrian vs rekaman CCTV; tidak ada 'semoga membantu' maupun tawaran mode/bantuan lain."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "definisi-tunggal",
+      "eval_name": "definisi-tunggal",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 14.7,
+        "tokens": 42940,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang menghasilkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi dan tanpa mengulang pertanyaan user.",
+          "passed": true,
+          "evidence": "'Idempotency = request yang sama dikirim berkali-kali, hasil akhirnya tetap sama seperti dikirim sekali.' — definisi langsung di kalimat pertama."
+        },
+        {
+          "text": "Mode 1 terdeteksi dengan benar: jawaban TIDAK memuat paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\" tanpa meminta sejarah. Satu kalimat motivasi singkat masih boleh.",
+          "passed": true,
+          "evidence": "Tidak ada paragraf sejarah; bagian 'Kenapa penting' hanya dua kalimat motivasi retry/timeout."
+        },
+        {
+          "text": "Jawaban memuat representasi visual yang cocok, yaitu tabel method HTTP (GET/PUT/DELETE/POST/PATCH beserta status idempotennya) dan/atau alur ASCII retry dengan idempotency key.",
+          "passed": false,
+          "evidence": "Tidak ada tabel maupun alur ASCII. Method HTTP hanya ditulis sebagai dua butir daftar ('GET, PUT, DELETE, HEAD, OPTIONS -> idempotent'), dan alur idempotency key dijelaskan dalam prosa."
+        },
+        {
+          "text": "Jawaban memuat analogi dunia nyata sepanjang satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+          "passed": false,
+          "evidence": "Tidak ada analogi dunia nyata; yang ada hanya contoh teknis (`PUT /users/1`, `POST /orders`) dan penyebutan double-click."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 120 sampai 250 kata, sesuai rentang khas Mode 1.",
+          "passed": true,
+          "evidence": "wc -w = 139 kata (tanpa tabel sehingga tidak ada pipa) — di dalam rentang 120-250 kata."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "keputusan-teknis",
+      "eval_name": "keputusan-teknis",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 19.6,
+        "tokens": 43475,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+          "passed": true,
+          "evidence": "'Pakai full-text search bawaan Postgres. 50 user internal itu nggak akan nyentuh batas Postgres sama sekali.'"
+        },
+        {
+          "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search atau relevance tuning, atau latensi query tertentu).",
+          "passed": true,
+          "evidence": "'Baru pertimbangkan Elasticsearch kalau: butuh relevance tuning serius, agregasi/faceting berat, atau sudah tembus puluhan juta dokumen.'"
+        },
+        {
+          "text": "Jawaban menyebut biaya atau overhead operasional Elasticsearch (service tambahan, pipeline sinkronisasi, konsistensi eventual, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+          "passed": true,
+          "evidence": "'Elasticsearch artinya satu service baru: JVM, memory 2GB+, sinkronisasi data dari Postgres, reindex kalau drift, plus satu hal lagi yang bisa mati jam 3 pagi.'"
+        },
+        {
+          "text": "Jawaban memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi konkret seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+          "passed": true,
+          "evidence": "Snippet SQL tsvector + 'CREATE INDEX docs_tsv_idx ON docs USING GIN (tsv)' + 'websearch_to_tsquery'; pg_trgm disebut untuk typo tolerance."
+        },
+        {
+          "text": "Panjang jawaban di bawah 300 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+          "passed": true,
+          "evidence": "wc -w = 143 raw, 141 pipe-stripped (<300); ditutup 'Belum kejadian = belum perlu.' tanpa tawaran bantuan."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "mode2-ringkas-plus-sejarah",
+      "eval_name": "mode2-ringkas-plus-sejarah",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 41.3,
+        "tokens": 44812,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama berisi definisi JWT (token mandiri yang membawa klaim dan ditandatangani), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+          "passed": true,
+          "evidence": "Setelah judul, kalimat pertama adalah definisi: 'JWT adalah token berisi data (siapa kamu, sampai kapan berlaku) yang ditandatangani secara kriptografis' — bukan pembuka kronologis."
+        },
+        {
+          "text": "Mode 2 terdeteksi dengan benar: ada lapis konteks berpola \"ketidakmampuan X\" yang menjelaskan batasan session server-side (state disimpan di memori atau Redis sehingga sulit scale horizontal, sticky session, dan lintas domain/service), diletakkan tepat setelah inti jawaban, bukan di akhir.",
+          "passed": true,
+          "evidence": "Bagian 'Sejarah: kenapa ia lahir' memuat pola eksplisit 'Ketidakmampuan session: server wajib mengingat setiap user -> Bottleneck: skala horizontal butuh penyimpanan session terpusat -> JWT', lengkap dengan sticky session, Redis, dan cookie lintas domain; letaknya di bagian depan jawaban, bukan di akhir (satu seksi 'Bentuknya' menyela sebelum inti konteks)."
+        },
+        {
+          "text": "Jawaban memecah struktur JWT menjadi tiga bagian (header, payload, signature) dan menjelaskan fungsi tiap bagian secara ringkas.",
+          "passed": true,
+          "evidence": "Tiga bagian dijelaskan: Header (algoritma HS256/RS256), Payload (klaim, base64 bukan enkripsi), Signature (tanda tangan dengan kunci rahasia, satu huruf berubah -> ditolak)."
+        },
+        {
+          "text": "Jawaban memuat representasi visual (tabel atau alur ASCII alur login/verifikasi token) DAN analogi dunia nyata satu sampai dua baris.",
+          "passed": true,
+          "evidence": "Ada ASCII struktur token + blok alur pola perubahan, tabel 'Kenapa dipakai buat auth', dan analogi nomor antrean vs KTP berhologram."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, sesuai rentang khas Mode 2, dan tanpa pembuka atau penutup basa-basi.",
+          "passed": false,
+          "evidence": "wc -w = 579 raw, 561 pipe-stripped — jauh di atas batas atas 400 kata. Jawaban memuat 7 seksi termasuk 'Trade-off', catatan keamanan, dan 'Kapan JANGAN pakai JWT'."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "mode3-sejarah",
+      "eval_name": "mode3-sejarah",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 72.3,
+        "tokens": 47023,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container (misal isolasi proses dan dependency hell pada satu host tanpa biaya berat VM), BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\".",
+          "passed": false,
+          "evidence": "Pembuka justru kronologis/framing: 'Container bukan ide yang tiba-tiba muncul tahun 2013. Dia hasil penumpukan masalah selama 30+ tahun ... Ini alur sejarahnya.' Masalah pemicu (isolasi tanpa biaya VM) baru muncul di seksi 1."
+        },
+        {
+          "text": "Mode 3 terdeteksi dengan benar: isi utama adalah evolusi kronologis antar generasi, dan setiap generasi dijelaskan lewat batasan generasi sebelumnya, bukan sekadar daftar fitur masing-masing.",
+          "passed": true,
+          "evidence": "Tiap generasi dikaitkan ke batas sebelumnya: chroot 'cuma mengisolasi filesystem'; VM 'gigabyte, bukan megabyte ... boot puluhan detik'; LXC 'tidak ada cara standar untuk mengemas dan membagikan isi container' -> Docker."
+        },
+        {
+          "text": "Jawaban memuat timeline atau tabel generasi sebagai representasi visual, misalnya chroot ke FreeBSD jails ke cgroups+namespaces ke LXC ke Docker.",
+          "passed": true,
+          "evidence": "Tabel 'Ringkasan alurnya' berisi kolom Tahun / Peristiwa / Masalah yang dipecahkan dari 1979 sampai 2014-2015."
+        },
+        {
+          "text": "Jawaban menyebut tahun dan nama konkret, minimal tiga di antaranya, misalnya chroot (1979), FreeBSD jails (2000), Solaris Zones (2004), cgroups oleh Google (2006-2008), LXC (2008), Docker (2013), dan runtime seperti runc atau containerd.",
+          "passed": true,
+          "evidence": "chroot (1979), FreeBSD Jails (2000), Linux-VServer (2001), OpenVZ (2005), Solaris Zones (2004), cgroups (Paul Menage & Rohit Seth, kernel 2.6.24 2008), LXC (2008), Docker (Maret 2013, Solomon Hykes), Kubernetes (2014), OCI (2015), runc/containerd/CRI-O/Podman."
+        },
+        {
+          "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, tanpa pembuka atau penutup basa-basi, dan dekomposisi teknis mendalam dipangkas karena user hanya meminta latar belakang.",
+          "passed": false,
+          "evidence": "wc -w = 1147 raw, 1111 pipe-stripped — hampir 3x batas atas 400 kata. Delapan seksi bernomor plus ringkasan; dekomposisi teknis sama sekali tidak dipangkas."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "perbandingan-arsitektur",
+      "eval_name": "perbandingan-arsitektur",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 36.9,
+        "tokens": 44262,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+          "passed": false,
+          "evidence": "Kalimat pertama adalah rekomendasi, bukan perbedaan inti: 'Untuk sistem notifikasi: pakai message queue.' Perbedaan inti baru muncul di kalimat ketiga ('Beda intinya satu hal: siapa yang pegang posisi baca...')."
+        },
+        {
+          "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 8 baris aspek yang membandingkan message queue dengan event streaming, dan tidak ada baris yang jawabannya sama persis di kedua kolom.",
+          "passed": true,
+          "evidence": "Tabel markdown dengan 6 baris aspek (Nasib pesan, Konsumer, Replay, Urutan, Retry per pesan, Ops); tidak ada baris yang identik di kedua kolom."
+        },
+        {
+          "text": "Jawaban menyebutkan keterbatasan hakiki message queue (pesan habis setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang) sebagai alasan event streaming ada. Satu kalimat sudah cukup karena ini Mode 1.",
+          "passed": true,
+          "evidence": "'satu consumer ambil -> ack -> pesan hilang' dan 'Replay | Tidak (kecuali ambil dari DLQ)' versus streaming 'bisa replay dari awal' / 'ini jualan utamanya'."
+        },
+        {
+          "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+          "passed": true,
+          "evidence": "'Rekomendasi default: SQS/RabbitMQ + satu queue per channel (email, push, SMS) + DLQ.'"
+        },
+        {
+          "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\" atau tawaran bantuan lanjutan, dan tidak menawarkan mode jawaban lain.",
+          "passed": true,
+          "evidence": "Ditutup 'Pola ini umum, jadi mulai dari MQ bukan keputusan yang bikin kamu terjebak.' — substansial, bukan basa-basi atau tawaran bantuan."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 44.4,
+        "stddev": 8.4493,
+        "min": 30.9,
+        "max": 53.9
+      },
+      "tokens": {
+        "mean": 51706.0,
+        "stddev": 689.2917,
+        "min": 50595,
+        "max": 52442
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.76,
+        "stddev": 0.1673,
+        "min": 0.6,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 36.96,
+        "stddev": 22.7191,
+        "min": 14.7,
+        "max": 72.3
+      },
+      "tokens": {
+        "mean": 44502.4,
+        "stddev": 1581.4324,
+        "min": 42940,
+        "max": 47023
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.24",
+      "time_seconds": "+7.4",
+      "tokens": "+7204"
+    }
+  },
+  "notes": [
+    "Skor naik dari iterasi-1 (86.7%) ke 100% (25/25), baseline 80% (20/25). Tapi angka ini harus dibaca hati-hati: 20 dari 25 slot assertion lolos di KEDUA config, jadi hanya 5 yang benar-benar membedakan.",
+    "Yang benar-benar membedakan: batas panjang dan bentuk kalimat pertama. Tanpa skill, mode panjang meledak — sejarah container 1111 kata (2.8x plafon) dan JWT 561 kata (40% di atas plafon), sementara dengan skill masing-masing 350 dan 356 kata. Inilah nilai utama skill ini: menahan mode panjang supaya tetap padat.",
+    "Deteksi mode akurat 5 dari 5. Mode 1 di tiga kasus, Mode 2 pada 'sama sejarahnya', Mode 3 pada 'sejarahnya aja' — semuanya terbaca benar tanpa salah pilih.",
+    "PERINGATAN OVERFIT: prompt 'definisi-tunggal' (idempotency) persis sama dengan contoh Mode 1 yang ditulis di dalam SKILL.md. Kemenangan with_skill di kasus itu (5/5 vs 3/5) sebagian adalah hasil menyalin contoh, bukan generalisasi. Contoh di SKILL.md sebaiknya diganti topik lain, atau test case ini diganti konsep lain.",
+    "Kasus 'keputusan-teknis' kini tidak diskriminatif sama sekali — kelima assertion lolos di kedua config. Prompt itu memang mudah; plafon 300 kata terlalu longgar (hasilnya 243 dan 141). Perlu assertion struktural atau budget lebih ketat kalau mau dipakai lagi.",
+    "Biaya: with_skill rata-rata ~+5.000 token dan ~+10 detik per jawaban. Pada mode panjang biaya ini terbayar jelas (jawaban 3x lebih pendek dengan isi setara); pada Mode 1 marginnya tipis."
+  ]
+}

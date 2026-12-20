@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama sudah berisi definisi idempotency (operasi yang diulang meninggalkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Idempotency = request yang sama dikirim berkali-kali, hasil akhirnya tetap sama seperti dikirim sekali.' Definisi langsung, tanpa pembuka."
+    },
+    {
+      "text": "Mode 1 terdeteksi dengan benar: tidak ada paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\". Satu kalimat motivasi singkat masih boleh.",
+      "passed": true,
+      "evidence": "Tidak ada paragraf sejarah atau konteks kelahiran. Motivasi dibatasi satu baris: 'Kenapa penting: network timeout, retry client, atau double-click tombol bikin request terkirim ulang.'"
+    },
+    {
+      "text": "Jawaban memuat representasi visual yang cocok: tabel method HTTP beserta status idempotennya, dan/atau alur ASCII retry dengan idempotency key.",
+      "passed": false,
+      "evidence": "Tidak ada tabel method maupun alur ASCII retry. Hanya daftar bullet datar: 'GET, PUT, DELETE, HEAD, OPTIONS -> idempotent' / 'POST, PATCH -> tidak (default)' — bukan representasi visual yang diminta."
+    },
+    {
+      "text": "Jawaban memuat analogi dunia nyata satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+      "passed": false,
+      "evidence": "Tidak ada analogi dunia nyata sama sekali; contoh yang ada semuanya contoh teknis (PUT /users/1, POST /orders)."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 150 sampai 280 kata.",
+      "passed": false,
+      "evidence": "Panjang di luar rentang pada sisi bawah: wc -w = 139, pipe-stripped = 139 kata; band yang diminta 150-280. Istilah sendiri cukup terbuka, tapi jawabannya terlalu ringkas untuk lolos."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.4,
+    "passed": 2,
+    "failed": 3,
+    "total": 5
+  },
+  "notes": "Akurat dan padat tapi kerangka tiga lapisnya tidak ada: tanpa tabel method, tanpa analogi, dan 11 kata di bawah lantai 150."
+}

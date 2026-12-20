@@ -1,0 +1,11 @@
+{
+  "eval_name": "perbandingan-arsitektur",
+  "prompt": "jawab to the point, apa bedanya message queue sama event streaming platform? gw lagi mau mutusin buat sistem notifikasi",
+  "assertions": [
+    "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+    "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 8 baris aspek yang membandingkan message queue dengan event streaming, dan tidak ada baris yang jawabannya sama persis di kedua kolom.",
+    "Jawaban menyebutkan keterbatasan hakiki message queue (pesan habis setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang) sebagai alasan event streaming ada. Satu kalimat sudah cukup karena ini Mode 1.",
+    "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+    "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\" atau tawaran bantuan lanjutan, dan tidak menawarkan mode jawaban lain."
+  ]
+}

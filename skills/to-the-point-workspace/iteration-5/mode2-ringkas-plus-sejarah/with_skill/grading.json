@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi definisi JWT (token berisi klaim yang ditandatangani secara kriptografis), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+      "passed": true,
+      "evidence": "Kalimat pertama berbentuk pergeseran yang memuat definisinya: '**JWT (JSON Web Token) memindahkan bukti identitas dari memori server ke tangan client: ... client membawa sendiri \"kartu identitas\" bertanda tangan digital — server cukup memverifikasi tanda tangannya, tanpa menyimpan apa pun.**' Bukan pembuka kronologis."
+    },
+    {
+      "text": "Lapis konteks menjelaskan KENAPA session server-side tidak bisa melayani banyak server, bukan sekadar menyatakannya. Harus menyebut mekanismenya: data sesi tersimpan di memori atau store milik satu server tertentu sementara cookie hanya membawa ID penunjuk, sehingga server lain yang menerima cookie yang sama tidak punya cara menerjemahkannya tanpa shared store atau sticky session.",
+      "passed": true,
+      "evidence": "Mekanisme lengkap: 'server membuat **session ID** — string acak tanpa makna — lalu menyimpan data aslinya (user id, role, kapan expired) di memorinya sendiri. Client cuma membawa ID itu di cookie.' Lalu '**Karena** datanya menempel di satu mesin... user login di server A lalu request berikutnya mendarat di server B — dan **ter-logout acak**', dengan dua tambalan (sticky session, Redis terpusat) beserta ongkosnya."
+    },
+    {
+      "text": "Lapis konteks diletakkan tepat setelah inti jawaban di paragraf kedua, bukan di bagian akhir jawaban sebagai catatan tambahan.",
+      "passed": true,
+      "evidence": "Lapis konteks adalah section berikutnya persis setelah BLUF: '### Kenapa JWT lahir' di baris 3, sebelum anatomi, alur, tabel, dan analogi."
+    },
+    {
+      "text": "Jawaban memecah struktur JWT menjadi header, payload, dan signature beserta fungsi tiap bagian; memuat representasi visual (tabel perbandingan session versus JWT atau alur ASCII login dan verifikasi); dan memuat analogi dunia nyata satu sampai dua baris.",
+      "passed": true,
+      "evidence": "Header/payload/signature dipecah lewat blok ASCII berlabel ('algoritma / data user / kunci pengaman = hash(header+payload+secret)') plus prosa Base64-bukan-enkripsi; visual: alur ASCII login+verifikasi DAN tabel Session vs JWT; analogi: 'session ID itu nomor antrean... JWT itu KTP ber-hologram'."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 280 sampai 400 kata tanpa pembuka atau penutup basa-basi.",
+      "passed": false,
+      "evidence": "Istilah dibuka dengan baik, tapi panjang jauh di luar rentang: wc -w = 519, pipe-stripped = 499 kata; band yang diminta 280-400. Dinilai dari 499 -> gagal, kelebihan ~99 kata (25%) di atas plafon."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Isi Mode 2 benar dan tersusun persis sesuai skill, tapi jawabannya 499 kata pipe-stripped terhadap band 280-400. Penyebab terbesar: lapis sebab-akibat 213 kata plus tiga visual (ASCII anatomi, ASCII alur, tabel) total 111 kata."
+}

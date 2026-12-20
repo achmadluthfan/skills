@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi definisi JWT (token mandiri yang membawa klaim dan ditandatangani), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+      "passed": true,
+      "evidence": "Kalimat pertama mendefinisikan JWT: 'token berisi klaim (data identitas) dalam format JSON yang di-encode base64url dan ditandatangani secara kriptografis' — bukan pembuka kronologis."
+    },
+    {
+      "text": "Mode 2 terdeteksi dengan benar: ada lapis konteks berpola \"ketidakmampuan X\" yang menjelaskan batasan session server-side (state disimpan di memori atau Redis sehingga sulit scale horizontal, sticky session, dan lintas domain/service), diletakkan tepat setelah inti jawaban, bukan di akhir.",
+      "passed": true,
+      "evidence": "Paragraf kedua, tepat setelah inti: 'Ketidakmampuan session cookie klasik melayani banyak server sekaligus adalah pemicunya' lalu sticky session / Redis sebagai bottleneck + SPOF + cookie tidak lintas domain."
+    },
+    {
+      "text": "Jawaban memecah struktur JWT menjadi tiga bagian (header, payload, signature) dan menjelaskan fungsi tiap bagian secara ringkas.",
+      "passed": true,
+      "evidence": "Daftar tiga bagian: Header (algoritma HS256/RS256), Payload (sub, exp, iat, iss, aud, role), Signature (HMAC/RSA atas header.payload)."
+    },
+    {
+      "text": "Jawaban memuat representasi visual (tabel atau alur ASCII alur login/verifikasi token) DAN analogi dunia nyata satu sampai dua baris.",
+      "passed": true,
+      "evidence": "Ada blok ASCII struktur token + alur login/verifikasi DAN tabel Session vs JWT; analogi dua baris 'gelang festival berhologram' vs daftar tamu resepsionis."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, sesuai rentang khas Mode 2, dan tanpa pembuka atau penutup basa-basi.",
+      "passed": true,
+      "evidence": "wc -w = 376 raw, 356 pipe-stripped — di dalam rentang 250-400; tanpa pembuka atau penutup basa-basi (ditutup catatan teknis payload tidak dienkripsi + pola refresh token)."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Lima dari lima lolos; bentuk Mode 2 presisi — BLUF definisi, lapis 'ketidakmampuan X' langsung di paragraf kedua, 356 kata pipe-stripped."
+}

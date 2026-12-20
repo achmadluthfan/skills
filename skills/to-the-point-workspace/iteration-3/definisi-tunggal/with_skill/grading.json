@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama sudah berisi definisi idempotency (operasi yang diulang meninggalkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Idempotency = operasi yang dipanggil berapa kali pun menghasilkan state server yang sama seperti dipanggil sekali.' Ditegaskan 'Yang diukur state akhirnya, bukan response body-nya.'"
+    },
+    {
+      "text": "Mode 1 terdeteksi dengan benar: tidak ada paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\". Satu kalimat motivasi singkat masih boleh.",
+      "passed": true,
+      "evidence": "Tidak ada paragraf sejarah/konteks kelahiran; motivasi hanya satu butir pendek 'Gunanya: retry jadi aman.'"
+    },
+    {
+      "text": "Jawaban memuat representasi visual yang cocok: tabel method HTTP beserta status idempotennya, dan/atau alur ASCII retry dengan idempotency key.",
+      "passed": true,
+      "evidence": "Tabel method (GET/PUT/DELETE/POST/PATCH beserta status idempoten + sebabnya) DAN blok ASCII alur retry dengan Idempotency-Key ('Server: key abc sudah ada -> kembalikan hasil lama, TIDAK charge lagi')."
+    },
+    {
+      "text": "Jawaban memuat analogi dunia nyata satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+      "passed": true,
+      "evidence": "'Analogi: tombol lift — dipencet sekali atau sepuluh kali, lift tetap datang satu kali. Lawannya mesin tiket antrean: tiap tekan keluar nomor baru, itulah POST.' Memetakan mekanismenya (pengulangan -> efek tunggal), bukan sekadar kemiripan."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 150 sampai 280 kata.",
+      "passed": true,
+      "evidence": "266 kata (pipe-stripped; 290 dengan pipa tabel) — di dalam rentang 150-280. Istilah dibuka: 'safe artinya tidak mengubah apa pun sama sekali (GET)', idempotency key dijelaskan penuh, 'race — dua request ber-key sama yang datang bersamaan'."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Lima dari lima; tabel plus alur ASCII, analogi mekanistik, dan panjang tepat di rentang target setelah pipa tabel dibuang."
+}

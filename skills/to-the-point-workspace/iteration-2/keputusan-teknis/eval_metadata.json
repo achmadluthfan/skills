@@ -1,0 +1,11 @@
+{
+  "eval_name": "keputusan-teknis",
+  "prompt": "singkat aja jangan bertele-tele: buat internal tools ~50 user, mending pakai full-text search bawaan Postgres atau pasang Elasticsearch terpisah?",
+  "assertions": [
+    "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+    "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search atau relevance tuning, atau latensi query tertentu).",
+    "Jawaban menyebut biaya atau overhead operasional Elasticsearch (service tambahan, pipeline sinkronisasi, konsistensi eventual, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+    "Jawaban memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi konkret seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+    "Panjang jawaban di bawah 300 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan."
+  ]
+}

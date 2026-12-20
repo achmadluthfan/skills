@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container (misal isolasi proses dan dependency hell pada satu host tanpa biaya berat VM), BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\".",
+      "passed": true,
+      "evidence": "'Docker lahir bukan karena teknologi isolasinya baru ... tapi karena tidak ada satu pun cara standar untuk mengemas dan mengirim aplikasi beserta seluruh dependensinya.' — masalah pemicu, bukan pembuka kronologis."
+    },
+    {
+      "text": "Mode 3 terdeteksi dengan benar: isi utama adalah evolusi kronologis antar generasi, dan setiap generasi dijelaskan lewat batasan generasi sebelumnya, bukan sekadar daftar fitur masing-masing.",
+      "passed": true,
+      "evidence": "Tiap generasi dijelaskan lewat batas generasi sebelumnya: chroot 'hanya menyembunyikan path ... bukan isolasi'; VM 'GB memori dan boot dalam hitungan menit'; Jails/Zones 'terkunci ke satu OS'; LXC 'tidak ada format image, tidak ada cara membagikannya' -> Docker."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi sebagai representasi visual, misalnya chroot ke FreeBSD jails ke cgroups+namespaces ke LXC ke Docker.",
+      "passed": true,
+      "evidence": "Blok ASCII timeline: 'chroot (1979) -> VM (1999) -> Jails/Zones (2000) -> namespaces+cgroups (2002-06) -> LXC (2008) -> Docker (2013) -> OCI/K8s (2015)' dengan label keterbatasan di bawah tiap tahap."
+    },
+    {
+      "text": "Jawaban menyebut tahun dan nama konkret, minimal tiga di antaranya, misalnya chroot (1979), FreeBSD jails (2000), Solaris Zones (2004), cgroups oleh Google (2006-2008), LXC (2008), Docker (2013), dan runtime seperti runc atau containerd.",
+      "passed": true,
+      "evidence": "chroot (1979), FreeBSD Jails (2000, Poul-Henning Kamp), Solaris Zones (2004), cgroups (2006, Paul Menage & Rohit Seth, Google/Borg), LXC (2008, IBM), Docker (Maret 2013, Solomon Hykes), OCI 2015 + runc/containerd."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, tanpa pembuka atau penutup basa-basi, dan dekomposisi teknis mendalam dipangkas karena user hanya meminta latar belakang.",
+      "passed": true,
+      "evidence": "wc -w = 350 (tidak ada tabel pipa) — di dalam rentang 250-400; tanpa pembuka/penutup basa-basi, dekomposisi teknis dipangkas menjadi satu baris per generasi."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Lima dari lima lolos; bentuk Mode 3 tepat — pemicu di kalimat pertama, kronologi berbasis keterbatasan, timeline ASCII, 350 kata."
+}

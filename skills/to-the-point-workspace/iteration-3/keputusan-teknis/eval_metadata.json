@@ -1,0 +1,11 @@
+{
+  "eval_name": "keputusan-teknis",
+  "prompt": "singkat aja jangan bertele-tele: buat internal tools ~50 user, mending pakai full-text search bawaan Postgres atau pasang Elasticsearch terpisah?",
+  "assertions": [
+    "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+    "Jawaban menjelaskan KENAPA Postgres full-text search cukup di skala ini dengan menyebut mekanismenya (tsvector plus GIN index yang membuat pencarian tidak memindai seluruh tabel, dan search berada di database yang sama sehingga bisa di-join dan selalu konsisten), bukan sekadar menyatakan \"cukup kok untuk 50 user\".",
+    "Jawaban menjelaskan KENAPA Elasticsearch mahal secara operasional dengan menyebut mekanismenya (indeks terpisah dari database utama sehingga wajib ada pipeline sinkronisasi dan data bisa basi, plus satu service lagi yang harus dirawat), bukan sekadar menyatakan \"overhead-nya besar\".",
+    "Jawaban menyebut ambang konkret kapan Elasticsearch baru layak dipakai, DAN memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+    "Panjang jawaban berada di rentang 150 sampai 280 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan."
+  ]
+}

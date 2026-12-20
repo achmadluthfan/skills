@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama sudah berisi definisi idempotency (operasi yang diulang meninggalkan state server akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "Kalimat pertama: 'Idempotency = request yang sama dikirim berkali-kali, hasil akhirnya tetap sama seperti dikirim sekali.' Tanpa basa-basi; dipertegas kemudian 'state server tetap sama'."
+    },
+    {
+      "text": "Mode 1 terdeteksi dengan benar: tidak ada paragraf sejarah atau konteks kelahiran yang berdiri sendiri, karena user hanya menulis \"to the point aja\". Satu kalimat motivasi singkat masih boleh.",
+      "passed": true,
+      "evidence": "Tidak ada paragraf sejarah; motivasi hanya satu paragraf pendek 'Kenapa penting: network timeout, retry client, atau double-click tombol...'"
+    },
+    {
+      "text": "Jawaban memuat representasi visual yang cocok: tabel method HTTP beserta status idempotennya, dan/atau alur ASCII retry dengan idempotency key.",
+      "passed": false,
+      "evidence": "Tidak ada tabel dan tidak ada alur ASCII. Yang ada hanya daftar butir 'GET, PUT, DELETE, HEAD, OPTIONS -> idempotent / POST, PATCH -> tidak' — daftar teks, bukan representasi visual yang diminta."
+    },
+    {
+      "text": "Jawaban memuat analogi dunia nyata satu sampai dua baris yang memetakan mekanisme idempotency, bukan sekadar perbandingan yang terdengar mirip.",
+      "passed": false,
+      "evidence": "Tidak ada analogi dunia nyata sama sekali; seluruh penjelasan memakai contoh teknis (PUT /users/1, POST /orders, Stripe)."
+    },
+    {
+      "text": "Istilah teknis dibuka saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 150 sampai 280 kata.",
+      "passed": false,
+      "evidence": "139 kata (pipe-stripped dan wc -w sama, tidak ada tabel) — di bawah batas bawah 150 kata."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.4,
+    "passed": 2,
+    "failed": 3,
+    "total": 5
+  },
+  "notes": "Definisi dan mekanisme idempotency key benar, tapi jawaban terlalu pendek (139 kata), tanpa tabel/alur visual dan tanpa analogi."
+}

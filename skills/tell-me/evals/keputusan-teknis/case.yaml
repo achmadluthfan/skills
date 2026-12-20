@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: keputusan-teknis
+expected_outcome: |
+  Kalimat pertama langsung berisi rekomendasi (Postgres full-text search untuk skala ini),
+  bukan "tergantung kebutuhan". Menyebut trade-off nyata dan ambang batas kapan pindah ke
+  Elasticsearch. Boleh pakai tabel trade-off singkat. Tidak perlu sejarah panjang kedua
+  teknologi. Tanpa pembuka/penutup basa-basi dan tanpa tawaran bantuan di akhir.

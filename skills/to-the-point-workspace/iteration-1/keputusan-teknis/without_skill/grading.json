@@ -1,0 +1,37 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+      "passed": true,
+      "evidence": "\"Pakai full-text search bawaan Postgres. 50 user internal tidak akan menyentuh batasnya.\""
+    },
+    {
+      "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search/relevance tuning, atau beban query tertentu).",
+      "passed": true,
+      "evidence": "\"Pindah ke ES baru masuk akal kalau: >10 juta dokumen dengan query kompleks, butuh faceted search/aggregation berat, atau fuzzy matching serius\"."
+    },
+    {
+      "text": "Jawaban menyebut biaya/overhead operasional Elasticsearch (komponen tambahan, sinkronisasi data, memori, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+      "passed": true,
+      "evidence": "\"Elasticsearch menambah satu service, satu proses sync data, satu sumber data basi, dan satu hal lagi yang bisa mati jam 3 pagi — semua demi performa yang tidak kamu butuhkan.\""
+    },
+    {
+      "text": "Panjang jawaban di bawah 250 kata.",
+      "passed": true,
+      "evidence": "wc -w = 158 kata (termasuk blok SQL)."
+    },
+    {
+      "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "Berakhir: \"...dan kamu sudah ukur Postgres-nya memang kedodoran.\""
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Memenuhi semua assertion: rekomendasi tegas, ambang migrasi konkret, alasan ops, 158 kata, tanpa penutup generik — sekaligus memberi snippet SQL implementasi minimal.",
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}

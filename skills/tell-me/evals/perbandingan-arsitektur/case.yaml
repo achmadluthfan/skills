@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: perbandingan-arsitektur
+expected_outcome: |
+  Jawaban dibuka langsung dengan perbedaan inti message queue vs event streaming
+  (konsumsi destruktif vs log yang dapat di-replay) tanpa kalimat pembuka basa-basi.
+  Menggunakan pola "Ketidakmampuan X..." untuk menjelaskan kenapa event streaming lahir,
+  menyertakan tabel komparasi 4-6 aspek yang benar-benar membedakan, dan ditutup tanpa
+  kalimat penutup generik. Idealnya menyinggung konteks notifikasi yang disebut user.

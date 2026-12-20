@@ -1,0 +1,11 @@
+{
+  "eval_name": "definisi-tunggal",
+  "prompt": "to the point aja, apa itu idempotency di REST API?",
+  "assertions": [
+    "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang berkali-kali menghasilkan state akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+    "Jawaban tidak memuat tabel komparasi besar yang dipaksakan; pertanyaan ini tidak membandingkan dua teknologi.",
+    "Jawaban memuat contoh konkret, misalnya method HTTP mana yang idempoten (GET/PUT/DELETE) versus POST yang tidak, atau penggunaan Idempotency-Key pada retry pembayaran.",
+    "Panjang jawaban di bawah 200 kata.",
+    "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan."
+  ]
+}

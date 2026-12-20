@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: definisi-tunggal
+expected_outcome: |
+  Jawaban singkat (di bawah ~150 kata) yang membuka dengan definisi idempotency di
+  kalimat pertama, lalu contoh konkret (mis. retry POST dengan Idempotency-Key) atau
+  analogi pendek. TIDAK memaksakan tabel komparasi karena tidak ada dua hal yang
+  dibandingkan. Tanpa pembuka dan penutup basa-basi.

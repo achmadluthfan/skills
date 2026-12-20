@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka dan tanpa mengulang pertanyaan user.",
+      "passed": false,
+      "evidence": "Kalimat pertama adalah rekomendasi, bukan perbedaan inti: 'Untuk sistem notifikasi: pakai message queue.' Perbedaan inti baru muncul di kalimat ketiga ('Beda intinya satu hal: siapa yang pegang posisi baca...')."
+    },
+    {
+      "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 8 baris aspek yang membandingkan message queue dengan event streaming, dan tidak ada baris yang jawabannya sama persis di kedua kolom.",
+      "passed": true,
+      "evidence": "Tabel markdown dengan 6 baris aspek (Nasib pesan, Konsumer, Replay, Urutan, Retry per pesan, Ops); tidak ada baris yang identik di kedua kolom."
+    },
+    {
+      "text": "Jawaban menyebutkan keterbatasan hakiki message queue (pesan habis setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang) sebagai alasan event streaming ada. Satu kalimat sudah cukup karena ini Mode 1.",
+      "passed": true,
+      "evidence": "'satu consumer ambil -> ack -> pesan hilang' dan 'Replay | Tidak (kecuali ambil dari DLQ)' versus streaming 'bisa replay dari awal' / 'ini jualan utamanya'."
+    },
+    {
+      "text": "Jawaban memberi rekomendasi konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+      "passed": true,
+      "evidence": "'Rekomendasi default: SQS/RabbitMQ + satu queue per channel (email, push, SMS) + DLQ.'"
+    },
+    {
+      "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\" atau tawaran bantuan lanjutan, dan tidak menawarkan mode jawaban lain.",
+      "passed": true,
+      "evidence": "Ditutup 'Pola ini umum, jadi mulai dari MQ bukan keputusan yang bikin kamu terjebak.' — substansial, bukan basa-basi atau tawaran bantuan."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Isi kuat dan lengkap, tapi kalimat pembukanya rekomendasi alih-alih perbedaan inti sehingga asersi BLUF gagal. Panjang 363 kata pipe-stripped (391 raw)."
+}

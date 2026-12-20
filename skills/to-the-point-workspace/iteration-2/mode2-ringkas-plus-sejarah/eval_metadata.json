@@ -1,0 +1,11 @@
+{
+  "eval_name": "mode2-ringkas-plus-sejarah",
+  "prompt": "to the point sama sejarahnya, apa itu JWT dan kenapa dipakai buat auth?",
+  "assertions": [
+    "Kalimat pertama berisi definisi JWT (token mandiri yang membawa klaim dan ditandatangani), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+    "Mode 2 terdeteksi dengan benar: ada lapis konteks berpola \"ketidakmampuan X\" yang menjelaskan batasan session server-side (state disimpan di memori atau Redis sehingga sulit scale horizontal, sticky session, dan lintas domain/service), diletakkan tepat setelah inti jawaban, bukan di akhir.",
+    "Jawaban memecah struktur JWT menjadi tiga bagian (header, payload, signature) dan menjelaskan fungsi tiap bagian secara ringkas.",
+    "Jawaban memuat representasi visual (tabel atau alur ASCII alur login/verifikasi token) DAN analogi dunia nyata satu sampai dua baris.",
+    "Panjang jawaban berada di rentang 250 sampai 400 kata, sesuai rentang khas Mode 2, dan tanpa pembuka atau penutup basa-basi."
+  ]
+}

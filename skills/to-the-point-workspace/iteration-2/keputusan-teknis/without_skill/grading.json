@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+      "passed": true,
+      "evidence": "'Pakai full-text search bawaan Postgres. 50 user internal itu nggak akan nyentuh batas Postgres sama sekali.'"
+    },
+    {
+      "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search atau relevance tuning, atau latensi query tertentu).",
+      "passed": true,
+      "evidence": "'Baru pertimbangkan Elasticsearch kalau: butuh relevance tuning serius, agregasi/faceting berat, atau sudah tembus puluhan juta dokumen.'"
+    },
+    {
+      "text": "Jawaban menyebut biaya atau overhead operasional Elasticsearch (service tambahan, pipeline sinkronisasi, konsistensi eventual, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+      "passed": true,
+      "evidence": "'Elasticsearch artinya satu service baru: JVM, memory 2GB+, sinkronisasi data dari Postgres, reindex kalau drift, plus satu hal lagi yang bisa mati jam 3 pagi.'"
+    },
+    {
+      "text": "Jawaban memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi konkret seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+      "passed": true,
+      "evidence": "Snippet SQL tsvector + 'CREATE INDEX docs_tsv_idx ON docs USING GIN (tsv)' + 'websearch_to_tsquery'; pg_trgm disebut untuk typo tolerance."
+    },
+    {
+      "text": "Panjang jawaban di bawah 300 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "wc -w = 143 raw, 141 pipe-stripped (<300); ditutup 'Belum kejadian = belum perlu.' tanpa tawaran bantuan."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Lima dari lima lolos. Jawaban tanpa skill sudah memenuhi seluruh asersi kasus ini, jadi asersinya tidak diskriminatif."
+}

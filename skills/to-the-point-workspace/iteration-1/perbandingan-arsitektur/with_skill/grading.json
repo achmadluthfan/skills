@@ -1,0 +1,37 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama jawaban langsung menyatakan perbedaan inti antara message queue dan event streaming, tanpa kalimat pembuka (\"Tentu\", \"Baik\", \"Oke\") dan tanpa mengulang pertanyaan user.",
+      "passed": true,
+      "evidence": "Kalimat pertama: \"Untuk sistem notifikasi, **message queue** (RabbitMQ/SQS) adalah default yang benar — notifikasi itu *task* sekali kirim, bukan *fakta* yang perlu disimpan dan diputar ulang.\" Langsung rekomendasi + kontras inti (task vs fakta yang di-replay), tanpa pembuka dan tanpa mengulang pertanyaan."
+    },
+    {
+      "text": "Jawaban memuat satu tabel markdown komparasi berisi 4 sampai 6 baris aspek yang membandingkan message queue dengan event streaming.",
+      "passed": false,
+      "evidence": "Tabelnya tunggal dan relevan, tapi berisi 7 baris aspek (Unit utama, Nasib pesan, Model consumer, Retry & DLQ, Urutan, Ops overhead, Cocok untuk) — di luar rentang 4-6."
+    },
+    {
+      "text": "Jawaban menjelaskan keterbatasan hakiki message queue (pesan habis/hilang setelah di-ack sehingga tidak bisa di-replay atau dikonsumsi ulang oleh consumer lain) sebagai alasan lahirnya event streaming, bukan sekadar daftar fitur.",
+      "passed": true,
+      "evidence": "Paragraf kedua: \"Ketidakmampuan message queue mempertahankan pesan setelah dikonsumsi membuat setiap consumer baru mulai dari kondisi buta... Event streaming memutus itu dengan memisahkan retensi dari konsumsi\" — kausal, bukan daftar fitur."
+    },
+    {
+      "text": "Jawaban memberi arahan konkret untuk kasus sistem notifikasi yang disebut user, bukan hanya perbandingan generik.",
+      "passed": true,
+      "evidence": "Rekomendasi eksplisit message queue (RabbitMQ/SQS) di kalimat pertama, plus pola hybrid \"Kafka sebagai event bus, lalu satu consumer menurunkannya ke queue untuk delivery\" untuk kondisi tertentu."
+    },
+    {
+      "text": "Jawaban tidak diakhiri kalimat penutup generik seperti \"Semoga membantu\", \"Jangan ragu bertanya lagi\", atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "Berakhir pada konten teknis: \"...supaya retry/DLQ per-penerima tetap gampang.\" Tidak ada penutup basa-basi."
+    }
+  ],
+  "pass_rate": 0.8,
+  "notes": "Jawaban padat, kausal, dan memberi arahan konkret untuk kasus notifikasi; satu-satunya kegagalan adalah tabel yang melebar ke 7 baris aspek (batas assertion 4-6). Panjang 311 kata (wc -w), tidak ada assertion panjang untuk kasus ini.",
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  }
+}

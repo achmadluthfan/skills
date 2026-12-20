@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi definisi JWT (token mandiri yang membawa klaim dan ditandatangani), BUKAN pembuka kronologis seperti \"Sejarah JWT dimulai...\" — BLUF tetap berlaku walau user meminta sejarah.",
+      "passed": true,
+      "evidence": "Setelah judul, kalimat pertama adalah definisi: 'JWT adalah token berisi data (siapa kamu, sampai kapan berlaku) yang ditandatangani secara kriptografis' — bukan pembuka kronologis."
+    },
+    {
+      "text": "Mode 2 terdeteksi dengan benar: ada lapis konteks berpola \"ketidakmampuan X\" yang menjelaskan batasan session server-side (state disimpan di memori atau Redis sehingga sulit scale horizontal, sticky session, dan lintas domain/service), diletakkan tepat setelah inti jawaban, bukan di akhir.",
+      "passed": true,
+      "evidence": "Bagian 'Sejarah: kenapa ia lahir' memuat pola eksplisit 'Ketidakmampuan session: server wajib mengingat setiap user -> Bottleneck: skala horizontal butuh penyimpanan session terpusat -> JWT', lengkap dengan sticky session, Redis, dan cookie lintas domain; letaknya di bagian depan jawaban, bukan di akhir (satu seksi 'Bentuknya' menyela sebelum inti konteks)."
+    },
+    {
+      "text": "Jawaban memecah struktur JWT menjadi tiga bagian (header, payload, signature) dan menjelaskan fungsi tiap bagian secara ringkas.",
+      "passed": true,
+      "evidence": "Tiga bagian dijelaskan: Header (algoritma HS256/RS256), Payload (klaim, base64 bukan enkripsi), Signature (tanda tangan dengan kunci rahasia, satu huruf berubah -> ditolak)."
+    },
+    {
+      "text": "Jawaban memuat representasi visual (tabel atau alur ASCII alur login/verifikasi token) DAN analogi dunia nyata satu sampai dua baris.",
+      "passed": true,
+      "evidence": "Ada ASCII struktur token + blok alur pola perubahan, tabel 'Kenapa dipakai buat auth', dan analogi nomor antrean vs KTP berhologram."
+    },
+    {
+      "text": "Panjang jawaban berada di rentang 250 sampai 400 kata, sesuai rentang khas Mode 2, dan tanpa pembuka atau penutup basa-basi.",
+      "passed": false,
+      "evidence": "wc -w = 579 raw, 561 pipe-stripped — jauh di atas batas atas 400 kata. Jawaban memuat 7 seksi termasuk 'Trade-off', catatan keamanan, dan 'Kapan JANGAN pakai JWT'."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Konten lengkap dan berpola benar, tapi panjangnya 561 kata pipe-stripped, melebihi rentang Mode 2 (250-400). Penempatan lapis konteks dinilai lolos karena berada di depan dengan pola eksplisit, meski satu seksi struktur menyela."
+}

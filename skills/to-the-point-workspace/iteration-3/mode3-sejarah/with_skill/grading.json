@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container, BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\" atau \"Container bukan ide yang tiba-tiba muncul\".",
+      "passed": true,
+      "evidence": "Kalimat pertama menyebut masalah pemicu: 'Docker lahir tahun 2013 karena Linux saat itu sudah punya semua bahan untuk mengisolasi proses, tapi belum ada seorang pun yang membuat isolasi itu bisa dikemas dan dikirim ke mesin lain.'"
+    },
+    {
+      "text": "Setiap generasi yang dibahas memiliki siklus sebab-akibatnya sendiri: apa yang generasi itu selesaikan dan caranya, apa yang dia TIDAK bisa lakukan BESERTA ALASAN STRUKTURALNYA, lalu tekanan yang timbul sehingga generasi berikutnya lahir. Generasi yang hanya disebut nama dan tahunnya tanpa alasan struktural membuat assertion ini gagal.",
+      "passed": true,
+      "evidence": "Tiap generasi punya alasan struktural: chroot 'Karena cuma itu targetnya, dia tidak ikut memisahkan daftar proses, jaringan, dan user'; Jails/Zones 'dibangun sebagai fitur kernel OS masing-masing, bukan standar bersama'; VM 'Karena yang ditiru adalah hardware, tiap VM wajib membawa OS lengkap berikut kernelnya sendiri'; cgroups/LXC 'keduanya primitif kernel, bukan produk: harus dirakit manual, dan tidak ada format standar untuk membungkus hasilnya'."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi, dan tiap transisi antar generasi diberi label masalah yang memicunya sehingga rantai sebab-akibat terbaca sekali lihat.",
+      "passed": true,
+      "evidence": "Timeline ASCII dengan label pemicu di tiap transisi: 'proses & root masih bocor keluar' -> 'terkunci di FreeBSD/Solaris, dunia pakai Linux' -> 'tiap unit bawa OS+kernel sendiri -> lambat & berat' -> 'primitif mentah, tak ada format untuk mengirim' -> Docker (2013)."
+    },
+    {
+      "text": "Jawaban membahas 4 sampai 6 generasi utama secara mendalam, bukan mendaftar lebih banyak generasi secara dangkal. Menyebut tahun dan nama konkret minimal tiga kali.",
+      "passed": true,
+      "evidence": "Tepat 5 generasi dibahas mendalam (chroot 1979; Jails 2000/Zones 2004; VM VMware ESX 2001/Xen 2003; cgroups+namespaces 2006-2008 & LXC 2008; Docker 2013) — tahun dan nama konkret jauh lebih dari tiga kali."
+    },
+    {
+      "text": "Istilah teknis seperti namespaces, cgroups, hypervisor, atau image berlapis dibuka dengan klausa pendek saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 300 sampai 400 kata.",
+      "passed": false,
+      "evidence": "454 kata (wc -w dan pipe-stripped sama) — di atas batas 400 kata, walau istilah dibuka rapi: 'cgroups (pembatas jatah CPU/RAM per grup proses)', 'namespaces (pemisah pandangan proses, jaringan, filesystem, user)', 'image berlapis (tiap langkah jadi layer yang di-cache dan dibagi antar image)'."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.8,
+    "passed": 4,
+    "failed": 1,
+    "total": 5
+  },
+  "notes": "Rantai sebab-akibat antar generasi dan timeline berlabel sangat kuat; satu-satunya kegagalan adalah panjang 454 kata (target 300-400)."
+}

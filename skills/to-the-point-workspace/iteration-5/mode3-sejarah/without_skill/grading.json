@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama langsung menyebut masalah pemicu lahirnya container, BUKAN pembuka kronologis seperti \"Sejarah container dimulai pada tahun...\" atau \"Container bukan ide yang tiba-tiba muncul\".",
+      "passed": false,
+      "evidence": "Kalimat pertama persis bentuk yang dilarang assertion: 'Container bukan ide yang tiba-tiba muncul tahun 2013.' Diikuti 'Ini alur sejarahnya.' sebagai pembuka kronologis."
+    },
+    {
+      "text": "Setiap generasi yang dibahas memiliki siklus sebab-akibatnya sendiri: apa yang generasi itu selesaikan dan caranya, apa yang dia TIDAK bisa lakukan BESERTA ALASAN STRUKTURALNYA, lalu tekanan yang timbul sehingga generasi berikutnya lahir. Generasi yang hanya disebut nama dan tahunnya tanpa alasan struktural membuat assertion ini gagal.",
+      "passed": false,
+      "evidence": "Sebagian generasi punya alasan struktural (chroot: 'cuma mengisolasi filesystem'; VM: 'Setiap VM membawa kernel dan OS lengkap'; LXC: 'tidak ada cara standar untuk mengemas dan membagikan isi container'), tapi Linux-VServer (2001), OpenVZ (2005), dan Solaris Zones (2004) hanya disebut nama+tahun+satu klausa deskriptif tanpa alasan struktural, dan section 8 (Kubernetes, OCI, runc, containerd, CRI-O, Podman) dibawakan sebagai kronik pasca-Docker tanpa siklus sebab-akibat."
+    },
+    {
+      "text": "Jawaban memuat timeline atau tabel generasi, dan tiap transisi antar generasi diberi label masalah yang memicunya sehingga rantai sebab-akibat terbaca sekali lihat.",
+      "passed": true,
+      "evidence": "Ada tabel 'Ringkasan alurnya' delapan baris dengan kolom 'Masalah yang dipecahkan' per generasi, mis. '2008 | LXC | Container Linux native, tapi sulit dipakai dan tak bisa dibagikan' — rantai sebab-akibat terbaca sekali lihat."
+    },
+    {
+      "text": "Jawaban membahas 4 sampai 6 generasi utama secara mendalam, bukan mendaftar lebih banyak generasi secara dangkal. Menyebut tahun dan nama konkret minimal tiga kali.",
+      "passed": false,
+      "evidence": "Delapan section bernomor plus cabang tambahan (Chef/Puppet/Vagrant, Heroku, Kubernetes, OCI, runc/containerd/CRI-O/Podman) — di atas batas 4-6 generasi dan persis pola 'mendaftar lebih banyak generasi secara dangkal' yang dilarang. Penyebutan tahun+nama konkret sendiri terpenuhi (>3 kali)."
+    },
+    {
+      "text": "Istilah teknis seperti namespaces, cgroups, hypervisor, atau image berlapis dibuka dengan klausa pendek saat pertama muncul sehingga dipahami sekali baca oleh junior fullstack engineer, dan panjang jawaban berada di rentang 300 sampai 400 kata.",
+      "passed": false,
+      "evidence": "Panjang jauh di luar rentang: wc -w = 1147, pipe-stripped = 1111 kata; band 300-400. Istilah dibuka dengan baik (cgroups, namespaces dijelaskan eksplisit), tapi panjangnya hampir 3x plafon."
+    }
+  ],
+  "summary": {
+    "pass_rate": 0.2,
+    "passed": 1,
+    "failed": 4,
+    "total": 5
+  },
+  "notes": "Isinya informatif tapi bentuknya kronik panjang: pembuka terlarang, delapan generasi dangkal-dalam campur, dan 1111 kata pipe-stripped terhadap band 300-400."
+}

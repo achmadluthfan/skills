@@ -1,0 +1,36 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama berisi rekomendasi eksplisit salah satu opsi untuk skala yang disebut user, bukan jawaban mengambang seperti \"tergantung kebutuhan\".",
+      "passed": true,
+      "evidence": "'Pakai full-text search bawaan Postgres.' sebagai kalimat pertama, eksplisit untuk ~50 user internal."
+    },
+    {
+      "text": "Jawaban menyebut kondisi atau ambang konkret kapan Elasticsearch baru layak dipakai (misal volume dokumen, kebutuhan fuzzy search atau relevance tuning, atau latensi query tertentu).",
+      "passed": true,
+      "evidence": "'Ambang pindah ke Elasticsearch: >10 juta dokumen, relevance tuning serius (synonym, boosting per field), faceted search agregat berat, atau search lintas banyak sumber data.'"
+    },
+    {
+      "text": "Jawaban menyebut biaya atau overhead operasional Elasticsearch (service tambahan, pipeline sinkronisasi, konsistensi eventual, maintenance) sebagai alasan utama tidak memakainya di skala ini.",
+      "passed": true,
+      "evidence": "'Elasticsearch cuma menambah satu service, satu pipeline sync, dan satu sumber kegagalan baru' plus baris tabel '+cluster, +JVM tuning, +monitoring' dan 'CDC/reindex, selalu bisa basi'."
+    },
+    {
+      "text": "Jawaban memberi sesuatu yang langsung bisa dipakai: snippet SQL tsvector atau GIN index, nama fungsi konkret seperti websearch_to_tsquery, atau penyebutan pg_trgm untuk typo tolerance.",
+      "passed": true,
+      "evidence": "Snippet SQL lengkap: tsvector generated column, 'CREATE INDEX ... USING GIN (fts)', 'websearch_to_tsquery', serta pg_trgm dan unaccent."
+    },
+    {
+      "text": "Panjang jawaban di bawah 300 kata dan tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "wc -w = 273 raw, 243 pipe-stripped (<300); ditutup analogi forklift, bukan kalimat penutup generik."
+    }
+  ],
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  },
+  "notes": "Lima dari lima lolos: rekomendasi BLUF, ambang konkret >10 juta dokumen, overhead ops, snippet SQL siap pakai, 243 kata pipe-stripped."
+}

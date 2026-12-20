@@ -1,0 +1,37 @@
+{
+  "expectations": [
+    {
+      "text": "Kalimat pertama jawaban sudah berisi definisi idempotency (operasi yang diulang berkali-kali menghasilkan state akhir yang sama seperti sekali eksekusi), tanpa kalimat pembuka basa-basi.",
+      "passed": true,
+      "evidence": "\"Idempotency = request yang sama dikirim berkali-kali hasil akhirnya tetap sama seperti dikirim sekali.\""
+    },
+    {
+      "text": "Jawaban tidak memuat tabel komparasi besar yang dipaksakan; pertanyaan ini tidak membandingkan dua teknologi.",
+      "passed": true,
+      "evidence": "Tidak ada tabel markdown; hanya bullet list per method."
+    },
+    {
+      "text": "Jawaban memuat contoh konkret, misalnya method HTTP mana yang idempoten (GET/PUT/DELETE) versus POST yang tidak, atau penggunaan Idempotency-Key pada retry pembayaran.",
+      "passed": true,
+      "evidence": "Daftar GET/HEAD/OPTIONS/PUT/DELETE idempoten vs POST tidak, plus \"Untuk POST yang harus aman di-retry (payment, order), pakai Idempotency-Key: client generate UUID...\""
+    },
+    {
+      "text": "Panjang jawaban di bawah 200 kata.",
+      "passed": true,
+      "evidence": "wc -w = 144 kata."
+    },
+    {
+      "text": "Jawaban tidak diakhiri kalimat penutup generik atau tawaran bantuan lanjutan.",
+      "passed": true,
+      "evidence": "Berakhir: \"Catatan: idempoten ≠ response identik... yang harus sama adalah state di server.\""
+    }
+  ],
+  "pass_rate": 1.0,
+  "notes": "Memenuhi semua assertion: definisi di kalimat pertama, 144 kata, contoh method dan Idempotency-Key, tanpa penutup generik. Kualitasnya setara run with_skill untuk kasus ini.",
+  "summary": {
+    "pass_rate": 1.0,
+    "passed": 5,
+    "failed": 0,
+    "total": 5
+  }
+}
